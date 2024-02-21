@@ -1,0 +1,625 @@
+# CHANGELOG
+
+All notable changes to this module will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),  
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## Types of changes
+
+`Added` for new features.  
+`Changed` for changes in existing functionality.  
+`Deprecated` for soon-to-be removed features.  
+`Removed` for now removed features.  
+`Fixed` for any bug fixes.  
+`Security` in case of vulnerabilities.
+
+---
+
+### [2.6.9] - 2024-02-19
+
+#### Update
+
+- Provisioner temaplate and webpanel sidebar
+
+### [2.6.8] - 2024-02-19
+
+#### Fixed
+
+- SDWAN small bugs on template (ICMP, blackhole, check frequency)
+
+### [2.6.7] - 2024-02-16
+
+#### Fixed
+
+- Correct Elastic IP Reservation in Web Frontend and fix ListRegions (there were some dulplicated rows)
+
+### [2.6.6] - 2024-02-09
+
+#### Fixed
+
+- Association of SDWAN concentrator with customer
+
+### [2.6.5] - 2024-02-07
+
+#### Fixed
+
+- Fix in onboarding and ssh-winbox template managing all the ip service cases
+
+### [2.6.4] - 2024-02-01
+
+#### Fixed
+
+- The backup management introducing a new remove control
+
+### [2.6.3] - 2024-02-01
+
+#### Changed
+
+- Update template for l2tp dedicated profile and update cleanup script
+
+### [2.6.2] - 2024-02-01
+
+#### Changed
+
+- Update the l2tp profile for managemet
+
+### [2.6.1] - 2024-01-31
+
+#### Changed
+
+- Update the webwinbox docker for production
+
+### [2.6.0] - 2023-12-27
+
+#### Added
+
+- 2FA feature for login
+- ElasticIP feature for SDWAN and other services
+
+### [2.5.0] - 2023-12-01
+
+#### Fixed
+
+- Process of delete SDWAM
+- Process of creation new customer and association with SDWAN concentrator
+
+### [2.4.0] - 2023-11-21
+
+#### Changed
+
+- Monitoring: new dashboard with update role for user
+
+### [2.3.0] - 2023-11-15
+
+#### Changed
+
+- Control to modify the SDWAN parameter without changing the concentrator
+
+#### Fixed
+
+- the check frequency in SDWAN
+
+### [2.2.0] - 2023-11-12
+
+#### Added
+
+- New feature of console and webwinbox
+
+### [2.1.0] - 2023-10-24
+
+#### Added
+
+- New feature in device list: RouterOS version and Public IP
+
+#### Changed
+
+- Dialog box for admin password
+
+### [2.0.1] - 2023-10-12
+
+#### Added
+
+- invoice API endpoint
+
+#### Fixed
+
+- small bugs
+
+### [2.0.0] - 2023-09-18
+
+#### Added
+
+- SDWAN 2.0: bonding and failover
+- Whitelabel
+- Managing of user roles (tenant, customer, user)
+- Some templates
+
+#### Fixed
+
+- small bugs
+
+### [1.23.0] - 2023-07-03
+
+#### Added
+
+- template for exclude a destination from SDWAN
+- the retention of backup in information box
+
+#### Fixed
+
+- error il backup tooltip
+- bug on SDWAN visibility in desktop version
+- css for device list
+
+#### Changed
+
+- from error to warning in stage 3 of backup log
+
+### [1.22.0] - 2023-06-26
+
+#### Changed
+
+- iframe shield without border
+
+### [1.21.3] - 2023-06-15
+
+#### Fixed
+
+- Shield iFrame SSO managing
+
+### [1.21.2] - 2023-06-14
+
+#### Fixed
+
+- Dockerfile for webpanel
+
+### [1.21.1] - 2023-06-14
+
+#### Fixed
+
+- remove some console.log in frontend
+
+### [1.21.0] - 2023-06-13
+
+#### Added
+
+- integration with Uania Shield service in MarketPlace
+
+#### Fixed
+
+- minor translation bugs
+
+### [1.20.0] - 2023-05-24
+
+#### Added
+
+- popup to notify the password changes
+- multilingual Italian and English management
+- A>Z ordered variables when using a template in post-provisioning
+- dropdown with template search during post-provisioning
+
+#### Fixed
+
+- a bug in adding variables via button in the template
+
+### [1.19.0] - 2023-05-12
+
+#### Added
+
+- Grafana for stats purpose
+
+### [1.18.0] - 2023-03-22
+
+#### Fixed
+
+- troubleshooting bug e crash api-backoffice
+
+### [1.17.0] - 2023-03-20
+
+#### Added
+
+- check on device name
+- disclaimer when remove SDWAN
+
+### [1.16.0] - 2023-03-17
+
+#### Changed
+
+- notifications
+- backup feature
+
+### [1.15.0] - 2023-03-17
+
+#### Changed
+
+- Backup: notify the manual backup and removing old backup from mikrotik
+
+#### Added
+
+- login: notify a credential error
+
+### [1.14.2 ]- 2023-03-15
+
+#### Fixed
+
+- CheckCustomer
+- visibility of system template for user
+
+### [1.14.1] - 2023-03-13
+
+#### Fixed
+
+- query for template adding c.id=0
+
+### [1.14.0] - 2023-03-10
+
+#### Fixed
+
+- monitoring problem when same name
+
+#### Added
+
+- possibility to get backup immidiatly
+- community template
+
+### [1.13.0] - 2023-03-06
+
+#### Added
+
+- traefik
+- FQDN instead IP
+
+### [1.12.0] - 2023-02-28
+
+#### Added
+
+- provisioning script ICMP firewall rule
+
+### [1.11.0] - 2023-02-27
+
+#### Fixed
+
+- managing multi SDWAN concentrator
+
+### [1.10.0] - 2023-02-14
+
+#### Fixed
+
+- managing of new user for monitoring
+
+### [1.9.0] - 2023-02-14
+
+#### Changed
+
+- end file at the end of provisioning
+
+#### Added
+
+- is_admin feature
+- copy&paste button
+
+### [1.8.0] - 2023-02-10
+
+#### Added
+
+- new logo of cloudtik
+
+### [1.7.0] - 2023-02-10
+
+#### Added
+
+- status of SDWAN in device list
+- serial in device list
+
+### [1.6.1] - 2023-02-10
+
+#### Fixed
+
+- daily query for stats
+
+### [1.6.0] - 2023-02-08
+
+#### Added
+
+- nightly cron stats
+
+#### Fixed
+
+- check status device
+- template are not required
+
+### [1.5.2] - 2023-02-07
+
+#### Changed
+
+- provisioningScript only if exists
+
+### [1.5.1] - 2023-02-07
+
+#### Changed
+
+- removed return when try to remove provisioningScript
+
+### [1.5.0] - 2023-02-06
+
+#### Added
+
+- search in template page (frontend)
+- from and To ROS value (frontend)
+
+#### Fixed
+
+- roblem with injection of template
+
+### [1.4.0] - 2023-01-31
+
+#### Added
+
+- Implement multi SDWAN concentrator
+
+### [1.3.2] - 2023-01-26
+
+#### Fixed
+
+- crontab file
+
+### [1.3.1] - 2023-01-26
+
+#### Fixed
+
+- removing console.log
+
+### [1.3.0] - 2023-01-26
+
+#### Changed
+
+- implemented onboard status device
+
+### [1.2.0] - 2023-01-23
+
+#### Changed
+
+- Remove SDWAN from device list
+
+### [1.1.0] - 2023-01-17
+
+#### Changed
+
+- bandwidth test update
+- SDWAN with only one gateway
+- SDWAN autocomplete naming
+
+### [1.0.0] - 2023-01-06
+
+#### Changed
+
+- Review Of onboarding process (manual and with provisioner) with idempotent script
+
+#### Fixed
+
+- bug of RESET board during onboarding
+
+### [0.31.0] - 2023-01-04
+
+#### Fixed
+
+- Post-provisioning
+
+### [0.30.0] - 2023-01-02
+
+#### Changed
+
+- IP scan and DHCP leases in troubleshooting
+
+### [0.29.0] - 2023-01-02
+
+#### Added
+
+- IP scan and DHCP leases in troubleshooting
+
+### [0.28.0] - 2022-12-30
+
+#### Added
+
+- healthcheck endpoint
+
+### [0.27.0] - 2022-12-29
+
+#### Changed
+
+- provisioner network refactor
+
+### [0.26.0] - 2022-12-29
+
+#### Added
+
+- login/logout and change email
+
+### [0.25.0] - 2022-12-29
+
+#### Added
+
+- multilanguage feature
+
+### [0.24.0] - 2022-12-21
+
+#### Removed
+
+- Delete of device and provisioner
+
+### [0.23.0] - 2022-12-13
+
+#### Added
+
+- Troubleshooting feature
+
+### [0.22.0] - 2022-11-19
+
+#### Added
+
+- Backup feature
+
+### [0.21.0] - 2022-11-14
+
+#### Added
+
+- UpdateProvisionerIPs to have the ID and IP equal in provisioner
+
+### [0.20.0] - 2022-11-14
+
+#### Added
+
+- manage the checking of version out of standard (without Patching - example 7.6)
+
+### [0.19.0] - 2022-11-11
+
+#### Added
+
+- policy of user cloudtik
+
+### [0.18.0] - 2022-11-10
+
+#### Changed
+
+- stylistics change in onboarding commands for device and provisioner
+
+### [0.17.1] - 2022-11-10
+
+#### Added
+
+- device group delete
+
+### [0.17.0] - 2022-11-09
+
+#### Added
+
+- device group
+- admin password
+- post-provisioning
+
+### [0.16.1] - 2022-10-19
+
+#### Removed
+
+- Console.log
+
+#### Fixed
+
+- bug in route.js for webpanel
+
+### [0.16.0] - 2022-10-19
+
+#### Added
+
+- possibility to change and delete provisiones and devices
+
+#### Changes
+
+- SDWAN settings
+
+### [0.15.0] - 2022-10-19
+
+#### Added
+
+- favicon to webpanel
+
+#### Fixed
+
+- stylistics correction to webpanel
+
+### [0.14.0] - 2022-10-11
+
+#### Fixed
+
+- timezone date
+
+### [0.13.0] - 2022-10-10
+
+#### Added
+
+- bulk provisioning with notifications
+
+### [0.12.0] - 2022-10-07
+
+#### Added
+
+- monitoring feature
+
+### [0.11.1] - 2022-10-05
+
+#### Fixed
+
+- interfaces name in SDWAN
+
+### [0.11.0] - 2022-10-04
+
+#### Removed
+
+- hostnetwork for container
+
+### [0.10.0] - 2022-09-30
+
+#### Changed
+
+- Dashboard improvements
+
+### [0.9.0] - 2022-09-27
+
+#### Added
+
+- DHCP table to assign IP in SDWAN
+
+#### Changed
+
+- lateral menù in webpanel
+
+### [0.8.0] - 2022-09-20
+
+#### Added
+
+- provisioner neighbour devices list
+- release RB in template
+
+### [0.7.0] - 2022-09-16
+
+#### Added
+
+- fake datas in real dashboard
+
+### [0.6.0] - 2022-09-16
+
+#### Added
+
+- CloudTik name and log in frontend
+
+### [0.5.0] - 2022-09-16
+
+#### Added
+
+- SDWAN dashboard integration
+
+### [0.4.0] - 2022-09-16
+
+#### Added
+
+- SDWAN auto discovery interfaces
+
+### [0.3.0] - 2022-09-01
+
+#### Added
+
+- API managing for provisioning of devices
+- provision of provisioner
+
+### [0.2.0] - 2022-07-01
+
+#### Added
+
+- released the first draft of the main funtional elements
+
+### [0.1.0] - 2022-01-01
+
+#### Added
+
+- first setup of the git projec
