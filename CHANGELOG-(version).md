@@ -18,6 +18,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Version
 
+### [2.8.1] - 2024-03-21
+
+#### Fixed
+
+- Tenant/customer and user managing
+
+#### Added
+
+- Separate IMAGE_TAG for every module
+- Added DNS_SERVERS env variable to provisioner
+
+### [2.8.0] - 2024-03-12
+
+#### Added
+
+- OpenVPN management feature and migration from L2TP
+- api-backoffice: update templates for correct provisioning with OpenVPN
+
+### [2.7.1] - 2024-02-26
+
+#### Added
+
+- Licenses Content Filtering managing
+
+### [2.7.0] - 2024-02-23
+
+#### Added
+
+- Integration with AI-Based Content Filtering by FlashStart in MarketPlace
+
+### [2.6.10] - 2024-02-22
+
+#### Update
+
+- CustomerName and customer choice at user login
+- Manage Shield dashboard on new page (no iframe)
+
+#### Fixed
+
+- Search function in list page
+
 ### [2.6.9] - 2024-02-19
 
 #### Update
