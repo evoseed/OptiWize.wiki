@@ -18,6 +18,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Version
 
+### [2.8.4] - 2024-04-08
+
+#### Added
+
+- Licences API endpoint
+- management_ip in devices endpoint
+
+#### Changed
+
+Update ListDevices and GetDeviceByID to receive all the needed parameters
+
+### [2.8.3] - 2024-04-06
+
+#### Fixed
+
+- OVPN up script
+
+### [2.8.2] - 2024-03-26
+
+#### Added
+
+- Pacification system to openvpn client configuration
+
 ### [2.8.1] - 2024-03-21
 
 #### Fixed
