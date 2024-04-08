@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Changed
 
-Update ListDevices and GetDeviceByID to receive all the needed parameters
+- Update ListDevices and GetDeviceByID to receive all the needed parameters
 
 ### [2.8.3] - 2024-04-06
 
