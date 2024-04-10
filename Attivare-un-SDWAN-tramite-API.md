@@ -167,11 +167,21 @@ In questo esempio il traffico verrà bilanciato sul gateway1 e gateway2 e solo s
 
 ## c) Aggiunta di un nuovo IP nel pool ed attivazione SDWAN indicando l’IP pubblico da assegnare
 
-1. inserimento dell’IP nella tabella **Elastic IP** (Elastic IP / InsertElasticIp)
-2. riservare l’IP da voler usare (Elastic IP / ReserveIp) `{{backofficeUrl}}/customers/{{customer_id}}/elasticIp/reserve/{{elastic_ip_id}}`
-3. recuperare l’ID ed il management_ip del device (Device / List Devices)
-4. recuperare l’ID del concentratore SDWAN (SDWAN / Get SDWAN Concentrators List)
-5. chiamare l’aggiunta delle connessioni SDWAN (SDWAN / Add connection) `{{backofficeUrl}}/customers/{{customer_id}}/sdwan/config` con il seguente body
+1. recuperare l’ID della region (Elastic IP / List Regions ) `{{backofficeUrl}}/customers/{{customer_id}}/elasticIp/listRegions`
+1. inserimento dell’IP nella tabella **Elastic IP** (Elastic IP / Add Elastic IP) `{{backofficeUrl}}/customers/{{customer_id}}/elasticIp/add` con il seguente body
+
+```json
+{
+  "subnet": "1.2.3.4/32",
+  "region_id": 1,
+  "customer_id": 1
+}
+```
+
+1. riservare l’IP da voler usare (Elastic IP / ReserveIp) `{{backofficeUrl}}/customers/{{customer_id}}/elasticIp/reserve/{{elastic_ip_id}}`
+1. recuperare l’ID ed il management_ip del device (Device / List Devices)
+1. recuperare l’ID del concentratore SDWAN (SDWAN / Get SDWAN Concentrators List)
+1. chiamare l’aggiunta delle connessioni SDWAN (SDWAN / Add connection) `{{backofficeUrl}}/customers/{{customer_id}}/sdwan/config` con il seguente body
 
 ```bash
 {
