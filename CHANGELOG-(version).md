@@ -18,6 +18,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Version
 
+### [2.9.0] - 2024-04-15
+
+#### Added
+
+- OptiWize VPN server IP in environment variables
+
+#### Changed
+
+- User managing in MikroTik devices adding OptiWize address
+
+### [2.8.6] - 2024-04-10
+
+#### Added
+
+- Added addIp and deleteIp endpoints in Elastic IP managing
+
+### [2.8.5] - 2024-04-09
+
+#### Added
+
+- Added the credential managing in Login.vue to pass the login in URL
+
 ### [2.8.4] - 2024-04-08
 
 #### Added
