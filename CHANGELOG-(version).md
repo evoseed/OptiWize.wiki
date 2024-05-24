@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 `Security` in case of vulnerabilities.
 
 ---
+## Version
 
 ### [2.13.0] - 2024-05-23
 
@@ -51,8 +52,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Added
 
 - endpoint check-device-availability to check if a device is available via API
-
-## Version
 
 ### [2.9.0] - 2024-04-15
 
