@@ -16,6 +16,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+### [2.13.0] - 2024-05-23
+
+#### Added
+
+- Granular Permissions & Policies in the webpanel
+
+### [2.12.0] - 2024-05-23
+
+#### Added
+
+- SDWAN statistics status in dashboard
+
+### [2.11.0] - 2024-05-03
+
+#### Changed
+
+- managing of the error in customer, tenant and user frontend
+- AddCustomer using sdwan_default_concentrators
+
+### [2.10.0] - 2024-04-19
+
+#### Added
+
+- Implemented local preference in SDWAN
+- Wireguard-conf-consistency check with notification
+
+#### Changed
+
+- Fixed provisioning template
+
+### [2.9.1] - 2024-04-18
+
+#### Added
+
+- endpoint check-device-availability to check if a device is available via API
+
 ## Version
 
 ### [2.9.0] - 2024-04-15
