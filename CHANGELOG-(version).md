@@ -17,6 +17,88 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.21.0] - 2024-09-30
+
+#### Added
+
+- SDWAN2.0 maxMTU discovery for wireguard interface
+
+#### Changed
+
+- SDWAN2.0 strengthening the activation script
+- SDWAN2.0 improved frontend with clearer logs and improved gateway interface list
+
+### [2.20.0] - 2024-09-20
+
+#### Added
+
+- Content Filtering ProPlus
+
+#### Changed
+
+- Improve the Content Filtering activation script
+
+### [2.19.0] - 2024-09-03
+
+#### Added
+
+- SDWAN2.0 multiIP management
+- SDWAN2.0 simplified CPE-side configuration by setting SDWAN as default on the main routing table
+
+### [2.18.0] - 2024-08-19
+
+#### Added
+
+- tenant name in license list
+- manage the swtiching of the feature of Forgot Password
+
+### [2.17.0] - 2024-08-13
+
+#### Added
+
+- forget password feature
+- advanced search in device list
+- internal alert in grafana dashboard
+
+#### Changed
+
+- backup list with device group name
+
+### [2.16.0] - 2024-07-29
+
+#### Added
+
+- migration tempalte to stats ping and interfaces
+
+#### Changed
+
+- GetSDWANDatas filtering ether interfaces
+- DB migration for sdwan template
+
+### [2.16.0] - 2024-07-15
+
+#### Added
+
+- new dashboard with updated statistics and graphs
+- new stats menù with licenses and stats
+
+#### Changed
+
+- SDWAN template with intelligent PPPoE server
+- WebWinbox template
+
+### [2.15.0] - 2024-06-04
+
+#### Added
+
+- Centralized daily_stats
+
+### [2.14.0] - 2024-06-04
+
+#### Changed
+
+- flashStart Activation/Dectivation
+
 ### [2.13.0] - 2024-05-23
 
 #### Added
