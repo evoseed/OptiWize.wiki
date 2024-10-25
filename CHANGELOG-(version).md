@@ -17,6 +17,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.27.0] - 2024-10-25
+
+#### Changed
+
+- optimization of OVPN up/down scripts
+
+#### Added
+
+- default route control system in the noSDWAN routing table in SDWAN2.0
+- Websockify in local for WebWinbox 
+
+### [2.26.0] - 2024-10-23
+
+#### Changed
+
+- SDWAN improvements
+
+### [2.25.0] - 2024-10-23
+
+#### Changed
+
+- Zabbix API authentication parameters due to the new API version (6.2 to 6.4)
+
+### [2.24.0] - 2024-10-22
+
+#### Changed
+
+- Webpanel css and icon optimization
+
+### [2.23.0] - 2024-10-16
+
+#### Fixed
+
+- Removing devices with content filtering active
+
+### [2.22.1] - 2024-10-04
+
+#### Fixed
+
+- SDWAN activation script
+
+### [2.22.0] - 2024-10-03
+
+#### Changed
+
+- grafana alerting
+
 ### [2.21.0] - 2024-09-30
 
 #### Added
