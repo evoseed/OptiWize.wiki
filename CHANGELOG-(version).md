@@ -17,6 +17,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.29.2] - 2024-11-20
+
+#### Fixed
+
+- fix the issue of customer_id field in device list
+- SDWAN2.0: fix the issue of noSDWAN orphan routes
+
+### [2.29.1] - 2024-11-18
+
+#### Fixed
+
+- fix the issue of customer_id field in device list
+
+### [2.29.0] - 2024-11-15
+
+#### Added
+
+- possibility to move device to another customer
+- possibility for admin to see the device list of a customers
+
+### [2.28.0] - 2024-11-15
+
+#### Added
+
+- last seen in device list
+- check device availability in device list before monitoring activation
+
+#### Fixed 
+
+- provisioning with provisioner (removing all default route present)
+
+#### Changed
+
+- SDWAN2.0: update noSDWAN table generation with concentrator IPs
+
 ### [2.27.0] - 2024-10-25
 
 #### Changed
