@@ -17,6 +17,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.29.4] - 2024-12-03
+
+#### Fixed
+
+- move device to another customer (backup and monitoring managementp)
+
+### [2.29.3] - 2024-11-21
+
+#### Changed
+
+- update system to retrive the Public IP of mikrotik
+
 ### [2.29.2] - 2024-11-20
 
 #### Fixed
