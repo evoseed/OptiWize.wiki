@@ -17,6 +17,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2-34-0] - 2025-01-21
+
+#### Added
+
+- OpenVPN Load Balancer modification with triple container setup
+
+### [2.33.0] - 2025-01-21
+
+## Changed
+
+- Winbox: update to 3.41
+
+### [2.32.0] - 2025-01-10
+
+#### Added
+
+- src_address in ping and traceroute troubleshooting
+- Choose server in bandwidth test troubleshooting
+
+### [2.31.0] - 2024-12-18
+
+#### Changed
+
+- manage of MTU in SDWAN
+
+#### Added
+
+- Disclaimer in SDWAN and SDWAN Lite for device with pref-source
+
+### [2.30.0] - 2024-12-12
+
+#### Added
+
+- add SDWAN Lite feature
+
 ### [2.29.4] - 2024-12-03
 
 #### Fixed
