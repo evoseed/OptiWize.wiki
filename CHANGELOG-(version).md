@@ -17,7 +17,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
-### [2-34-0] - 2025-01-21
+### [2.35.0] - 2025-01-29
+
+#### Changed
+
+- improved and expanded and published the new MarketPlace
+
+### [2.34.1] - 2025-01-22
+
+#### Fixed
+
+- radius stalls on reject auth
+
+### [2.34.0] - 2025-01-21
 
 #### Added
 
