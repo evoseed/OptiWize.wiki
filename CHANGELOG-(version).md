@@ -37,7 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### [2.33.0] - 2025-01-21
 
-## Changed
+#### Changed
 
 - Winbox: update to 3.41
 
