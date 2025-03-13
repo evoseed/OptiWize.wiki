@@ -17,6 +17,62 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.41.0] - 2025-03-10
+
+#### Added
+
+- WEBWINBOX: disables windows decor to avoid unrecoverable minimization/closing of the winbox app
+
+### [2.40.0] - 2025-03-04
+
+#### Added
+
+- introduced the visibility for marketplace modueles and a new permission for SDWAN button in device_list
+
+#### Changed
+
+- FTP increment MaxInstances and randomize prepareDevicesBackupWorkerData
+
+### [2.39.0] - 2025-03-03
+
+#### Added
+
+- a fixed version of automator module
+
+#### Changed
+
+- the migrations_check script
+
+### [2.38.0] - 2025-02-28
+
+#### Added
+
+- vars scope of onboarding commands from global to local
+- implemented the force delete of a unreacheable device
+
+#### Changed
+
+- SDWAN2.0 allow mono-gateway selection in SDWAN Lite
+- Stylistics changes for SDWAN onboarding page
+- upgraded golang to 1.22 and go-routeros to v3 WIP due to ROS7.18 compatibility issues
+
+#### Fixed
+
+- orchestrator-sdwan-check-tunX scripts
+- Managing of onboarding and access to Mikrotik with ROS7.18
+
+### [2.37.0] - 2025-02-12
+
+#### Added
+
+- DB migrations for sdwan promo
+
+### [2.36.0] - 2025-02-07
+
+#### Added
+
+- DB migrations check method
+
 ### [2.35.0] - 2025-01-29
 
 #### Changed
