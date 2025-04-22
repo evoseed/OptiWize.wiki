@@ -17,6 +17,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.44.0] - 2025-04-22
+
+#### Added
+
+- GRAFANA: take the postgres connection params via env. use envsubst to properly configure the provisioned datasource file
+- Possibility to super-admin to modify the community template
+
+#### Fixed
+
+- GRAFANA: lock-db managing
+- Stylistic fix in SDWAN Lite page
+- FlashStart: fix the call to the API to get the list of customers
+- links in the footer
+
+#### Changed
+
+- SDWAN provisioning script to handle the activation of a failed gateway (setting 1420 MTU instead of 940)
+
+
+### [2.43.0] - 2025-03-27
+
+#### Fixed
+
+- the call to troubleshooting when "Shows the devices of all customers"
+- removed references to OptiWize in frontend Marketplace
+- call to content filtering API to create a new customer
+
+
+### [2.42.0] - 2025-03-25
+
+#### Changed
+
+- SetDeviceAsOnboarded to fix time
+- GetModuleByID of marketplace
+- removed references to cloudtik in favor of orchestrator
+
 ### [2.41.0] - 2025-03-10
 
 #### Added
