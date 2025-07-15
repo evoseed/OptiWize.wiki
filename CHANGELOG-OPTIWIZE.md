@@ -17,6 +17,61 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.50.0] - 2025-07-14
+
+#### Added
+
+- new direct method (without using the OVPN) to manage devices
+- new keepDeviceReachable script and scheduler in onboarding process to keep the device reachable
+
+#### Fixed
+
+- fixed sdwan errors no such item (4) and match in mangle from sdwan-loopback interface (and minor bugfixes)
+
+
+### [2.49.0] - 2025-07-02
+
+#### Fixed
+
+- Content Filtering: fix the issue of the username in the VPN configuration
+
+
+### [2.48.0] - 2025-06-24
+
+#### Fixed
+
+- Shield: fix the issue of the location name in the DB
+
+#### Changed
+
+- customer search functionality in TopNavbar
+
+
+### [2.47.0] - 2025-06-17
+
+#### Fixed
+
+- SDWAN onboarding mechanism optimization
+- SDWAN Lite onboarding mechanism optimization
+
+#### Added
+
+- SDWAN details status in SDWAN list
+
+
+### [2.46.0] - 2025-06-05
+
+#### Changed
+
+- sdwan onboarding mechanism
+
+
+### [2.45.0] - 2025-05-19
+
+#### Changed
+
+- daily_stats: modify the query to manage the sdwan promo range for cloud and on-premise platforms
+
 ### [2.44.0] - 2025-04-22
 
 #### Added
