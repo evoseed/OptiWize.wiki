@@ -17,6 +17,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.51.0] - 2025-07-22
+
+#### Added
+
+- new permission to manage policies
+
+
+### [2.50.2] - 2025-07-18
+
+#### Fixed
+
+- fixed sorting of list pages
+
+
+### [2.50.1] - 2025-07-17
+
+#### Fixed
+
+- fixed order of SDWAN list
+- fixed activation of Content Filtering
+- fixed backup notification
+
+
 ### [2.50.0] - 2025-07-14
 
 #### Added
