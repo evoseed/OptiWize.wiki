@@ -17,6 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.52.0] - 2025-07-25
+
+#### Added
+
+- API endpoint to force logout all active users
+
+
 ### [2.51.0] - 2025-07-22
 
 #### Added
