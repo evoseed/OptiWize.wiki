@@ -17,6 +17,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+
+### [2.54.0] - 2025-08-04
+
+#### Added
+
+- **pgbouncer** to the services list in docker-compose as bouncer for the postgres database
+- multiline for variables on template provisioning
+
+
+### [2.53.0] - 2025-07-31
+
+#### Added
+
+- active check of IP availability in SDWAN concentrators (if no IP available, the concentrator is not shown in the list)
+
+
 ### [2.52.0] - 2025-07-25
 
 #### Added
