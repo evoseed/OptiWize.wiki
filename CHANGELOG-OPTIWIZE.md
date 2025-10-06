@@ -17,6 +17,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.57.0] - 2025-10-06
+
+#### Changed
+- possibility of reusing the onboarding string 
+- Refactor "add" button components in ListCustomer, ListTenant and ListUser to simplify loading state handling
+
+
+### [2.56.0] - 2025-09-19
+
+#### Changed
+
+- dialogue management between core component and monitoring
+- refactoring of traefik configuration
+
+#### Added
+- backup diff feature
+
+#### Fixed
+- marketplace requests of coming soon modules
+- backup when ROS has changed the date format for ISO compliance in version 7.10
+
+
+### [2.55.0] - 2025-09-02
+
+#### Modified
+
+- Winbox version updated to 3.42 to ensure compatibility with ROS 7.20
+- SDWAN activation template to remain compatible with ROS 7.20
+
+#### Fixed
+
+- Typo in webpanel
+
 
 ### [2.54.0] - 2025-08-04
 
