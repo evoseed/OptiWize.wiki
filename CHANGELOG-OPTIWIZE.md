@@ -17,6 +17,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.61.0] - 2025-10-15
+
+#### Added
+- Monitoring synchronization endpoint for cleaning up orphaned users
+- Automatic monitoring cleanup on user/customer deletion or role changes
+- Configurable logging system
+
+#### Fixed
+- Customer deletion cascade issues
+- Orphaned monitoring users cleanup
+- cascade delete for customer removing user policy groups, policy groups, policies
+
+
+### [2.60.0] - 2025-10-14
+
+#### Added
+- Zabbix API authentication support for bearer token authentication (needed for zabbix after v.7)
+
+#### Fixed
+- to make the onboarding script working after ros 7.21
+
+
+### [2.59.0] - 2025-10-08
+
+#### Added
+
+- **Dual OVPN IP Management**: Separate tracking of public and private OVPN IP addresses for devices
+- **Enhanced Device IP Display**: Unified "IPs" column showing public IP, public OVPN IP, and private OVPN IP
+- **Robust OVPN Scripts**: Improved OpenVPN client scripts with retry mechanisms and error handling
+- **Database Connection Pool**: Added database connection pool to the API backoffice to prevent abuse
+
+#### Changed
+
+- **OpenVPN Scripts**: Aligned `ovpn-client-up.sh` and `ovpn-client-down.sh` with consistent structure and error handling and updateIp endpoint
+- **Database Connection Pool**: Added database connection pool to the API backoffice to prevent abuse
+- **Rate Limiting**: Added rate limiting to the `/devices/updateIp` endpoint to prevent abuse
+- **Background Device Info Update**: Added background device info update to the `/devices/updateIp` endpoint to prevent abuse
+
+
+### [2.58.0] - 2025-10-06
+
+#### Added
+
+- log level configuration for api-backoffice
+- async method for check all devices availability
+- operation method for api-backoffice (max operations, retention time, cleanup interval)
+- wimi internal service for get public ip
+- optimized device info retrieval with single connection method
+
+
 ### [2.57.0] - 2025-10-06
 
 #### Changed
