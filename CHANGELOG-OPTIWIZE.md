@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### [2.61.0] - 2025-10-15
 
 #### Added
+- audit functionality to elastic IP management
+- a new button to view and copy the backup .rsc file
+
+### [2.61.0] - 2025-10-15
+
+#### Added
 - Monitoring synchronization endpoint for cleaning up orphaned users
 - Automatic monitoring cleanup on user/customer deletion or role changes
 - Configurable logging system
