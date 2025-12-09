@@ -17,6 +17,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.64.0] - 2025-12-04
+
+#### Fixed
+- "ROUTE - Advanced routing failover (netwatch ping) - RouterOS 7" community template now properly handles cleanup when connection switches
+- Fixed authentication middleware to fail immediately if API key is invalid, instead of trying JWT token
+- SDWAN lite - Enhanced tunnel monitoring with new CPE-side detection algorithm, optimized API check frequency, MTU validation on tunnel recovery, and WireGuard startup support
+
+
+### [2.63.0] - 2025-12-03
+
+#### Fixed
+- Device info update now retrieves all fields (RouterOS, Model, SerialNumber, PublicIP) when connecting via VPN
+- License deletion now properly updates the UI in both admin and customer views
+- Fixed NULL handling in license count query when customer has no licenses
+- Serial number retrieval now uses `system-id` as fallback when `software-id` is empty (improves device identification reliability)
+
+#### Added
+- **API Keys System**: New authentication system with API Keys for programmatic access to the platform. Allows super-admin to create long-lived API keys for scripts, automations, and CI/CD integrations. Supports authentication via `X-API-KEY` header or `Authorization: Bearer ctk_live_xxx`. Includes web interface for complete management (create, list, revoke, delete)
+- **Device Mass Import**: System for bulk importing devices via CSV file. Supports customer/tenant, primary and secondary IP, SSH credentials. Tracks each record status (todo, unreachable, onboarded, already_onboarded, error). Accessible only to super-admin
+- VPN public IP fallback: when API connection to device fails, the public IP from VPN connection is used as fallback
+- 5 second delay before attempting API connection after VPN connect (allows VPN to stabilize)
+
+#### Changed
+- Enabled every 6 hours cron job for updating active devices info (RouterOS, Model, Serial, PublicIP)
+- Improved logging in licence controller using structured logger
+
+
+### [2.62.0] - 2025-11-10
+
+#### Added
+- audit functionality to elastic IP management
+- a new button to view and copy the backup .rsc file
+
 ### [2.61.0] - 2025-10-15
 
 #### Added
