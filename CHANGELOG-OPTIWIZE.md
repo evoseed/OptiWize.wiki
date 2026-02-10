@@ -17,6 +17,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.68.0] - 2026-02-09
+#### Added
+- Custom Command: add support for API format (not CLI format)
+
+#### Fixed
+- Onboarding of CPE with ROS > 7.x using provisioner
+
+
+### [2.67.0] - 2026-01-29
+#### Fixed
+- the check on 3600s in SDWAN Lite
+
+
+### [2.66.1] - 2026-01-26
+
+#### Fixed
+- Refactor onboarding script commands in device controller to use device-mode commands
+
+
+### [2.66.0] - 2026-01-23
+
+#### Added
+- **Device Mass Import**: Added ability to delete all device mass import records
+- **Device Mass Import**: Added ability to reset the status of multiple device mass import records
+- **Device Mass Import**: Added ability to upload device mass import records with a custom mapping
+- **Device Mass Import**: Added ability to download the list of device mass import records
+
+#### Fixed
+- **Device Mass Import**: Fixed issue with device mass import when file extension was not case-sensitive
+
+
+### [2.65.0] - 2026-01-14
+
+#### Changed
+- updated automator module
+
 ### [2.64.0] - 2025-12-04
 
 #### Fixed
