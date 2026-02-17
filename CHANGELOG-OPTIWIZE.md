@@ -17,6 +17,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.69.0] - 2026-02-17
+
+#### Added
+- **Announcements System**: Send banners and toast notifications to your users directly from the dashboard. Supports priorities, categories, time windows, call-to-action buttons, markdown content, and multilingual text (EN/IT). Users can dismiss or acknowledge announcements individually.
+- **Elastic IP Reserved Pool**: Subnets assigned to a customer are now permanently reserved. Releasing a subnet from an SD-WAN contract no longer makes it available to other customers — the original customer can reclaim it at any time.
+- **Elastic IP Subnet Conflict Check**: Adding a new IP now validates against duplicates and overlapping subnets, preventing accidental conflicts.
+- **WebWinbox Upgrade**: Upgraded to noVNC v1.6.0 and Winbox v4.0.1 with two-way clipboard sync, a waiting screen while sessions load, grab-move viewport navigation, and improved rendering quality.
+- **WebSSH Rewrite**: Completely rewritten SSH terminal with xterm.js v6.0.0, better scaling across browsers, cleaner UI, and more reliable database connectivity at startup.
+- **Device Name Validation**: Device and SD-WAN gateway names now show a character counter and enforce a maximum length of 100 characters.
+- **LTE Modem Firmware Upgrade Template**: New template for upgrading LTE modem firmware.
+
+#### Fixed
+- Fixed Elastic IP delete confirmation dialog showing an empty field instead of the subnet
+- Fixed Elastic IP audit logs recording "SYSTEM" instead of the actual user when detaching from SD-WAN
+- Fixed WebWinbox clipboard sync timing and websockify integration
+- Fixed announcements reappearing after login when already acknowledged
+
+
 ### [2.68.0] - 2026-02-09
 #### Added
 - Custom Command: add support for API format (not CLI format)
