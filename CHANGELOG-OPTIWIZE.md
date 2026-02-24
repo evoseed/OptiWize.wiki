@@ -17,6 +17,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.70.0] - 2026-02-24
+
+#### Added
+- **Gateway Status Timeline**: New SVG-based timeline chart showing the OK/KO history of each SD-WAN gateway over a configurable time range (5m, 30m, 1h, 6h, 12h, 24h, 48h, 7d). Color-coded segments (green = OK, red = KO, grey = no data) with vertical time grid, "now" indicator, and legend.
+- **Crosshair with KO Cause**: Hovering the timeline shows a crosshair with a timestamp tooltip. On KO segments, a red bubble appears indicating the failure cause (PL = Packet Loss, LAT = Latency).
+- **Gateway Preference Badges**: Numbered badges next to each gateway name, color-coded by local preference value (110 = orange, 109 = pink, 108 = cyan, 107 = purple). Preference is also shown in the collapse header (`pref=110`).
+- **SD-WAN Meta Info Panel**: A summary bar at the top of the SD-WAN details page showing Customer name, Device ID, SD-WAN Contract ID, Description, and Elastic IPs. Data loaded from the SD-WAN config API.
+- **Internationalization**: Full EN/IT translations for all new labels (timeline title, time ranges, legend, meta fields).
+
+#### Changed
+- **Automator Access Restriction**: Added Traefik IP whitelist middleware to the n8n service. Unauthorized IPs now receive a 403 Forbidden response, preventing fingerprinting and hiding that the Automator is running behind the domain.
+
+
 ### [2.69.0] - 2026-02-17
 
 #### Added
