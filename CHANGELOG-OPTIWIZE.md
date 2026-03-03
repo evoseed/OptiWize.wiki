@@ -17,6 +17,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.71.0] - 2026-03-03
+
+#### Added
+- **API Documentation (OpenAPI + Scalar UI)**: Self-hosted API documentation replacing Postman (now paid). All 207 endpoints documented with full request/response schemas, auth levels, and per-endpoint error codes. Accessible at `/api-docs/v1`.
+- **Elastic IP `?bind=true` Parameter**: New optional query parameter on `POST /customers/:customerID/elasticIp/add` to immediately assign the IP to the customer (`customer_id` set) instead of just reserving it.
+- **Elastic IP `?force=true` Parameter**: New optional query parameter on `DELETE /customers/:customerID/elasticIp/delete/:ipID` to force removal of IPs with cleared ownership fields.
+- **Elastic IP SDWAN Safety Check**: Delete endpoint now validates that the IP is not referenced in `sdwan_ip` before allowing removal. This check cannot be bypassed.
+
+#### Changed
+- **Elastic IP Add/Delete Restricted to Super-Admin**: Both `add` and `delete` elastic IP endpoints now require super-admin role. Lower roles receive `401 Unauthorized`.
+- **Elastic IP Auto-Selection (`reserveFirstFree`)**: Now filters to `/32` subnets only, prioritizes customer-dedicated IPs over the generic pool, and includes IPs reserved for the requesting customer.
+
+
 ### [2.70.0] - 2026-02-24
 
 #### Added
