@@ -17,6 +17,156 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2.74.0] - 2026-04-08
+
+#### Fixed
+
+- **Zombie Reaper**: added PID 1 zombie reaper goroutine (`waitpid`) and `cmd.Wait()` calls on all fire-and-forget child processes (WinBox, Openbox, noVNC) to prevent zombie accumulation — removed dead `killDefunctProcesses` function
+- **Slot Allocator**: decoupled port/display allocation from CPE ID using a slot-based pool — fixes session failure for CPE IDs >= 5536 (port overflow)
+
+#### Added
+
+- **Session Limits**: max concurrent sessions configurable via `WEBWINBOX_MAX_SESSIONS` (default 20)
+- **Waiting Queue**: FIFO queue when all slots are in use. Users see their queue position and auto-connect when a slot opens. Queue ticket released on tab close
+- **Inactivity Timeout**: sessions with no keyboard/mouse activity terminated after `WEBWINBOX_GRACE_PERIOD` (default 10s) + `WEBWINBOX_SESSION_TIMEOUT` (default 30m, `0` to disable). Countdown overlay after grace period. Per-device `time.AfterFunc` for precise expiry
+- **Shared Sessions**: multiple users can view the same device session without consuming additional slots. Session cleaned up 5s after last client disconnects
+- **Per-Device Mutex**: serialises concurrent bootstrap for the same device to prevent race conditions
+- **Disconnect Overlay**: shows "Disconnected for inactivity" when session is terminated, prevents noVNC reconnect attempts
+- **Signal Handler**: graceful SIGTERM/SIGINT shutdown
+
+
+### [2.73.1] - 2026-04-01
+
+#### Fixed
+
+- **OOB Security**: removed hardcoded default OOB secret — panics on startup if `OOB_SECRET` or `INTERNAL_API_TOKEN` not configured
+- **Safe Execution Security**: removed hardcoded default safe execution secret — same panic behavior
+- **OOB Token Persistence**: fixed token not being saved to DB when served via `/oob-script` endpoint, causing 401 on first poll
+- **OOB Poll Handler**: errors on `UpdateCommandResult` and `ExpireStaleDeliveries` are now logged instead of silently discarded
+- **OOB Type Assertion**: fixed potential panic on `sessionUser` type assertion in command creation endpoint
+- **OOB Poll Interval**: fixed SQL parameter order in `UpdatePollInterval` (`$1`/`$2` swap)
+- **OOB Command Size**: added 4096 byte limit on command text via binding validation
+- **Canary Rollout**: added missing `rows.Err()` checks after row iteration in 3 canary query functions
+- **Canary Stats**: added `Scan()` error checks in 3 stats aggregation queries (stages, templates, timeline)
+- **Cross-Customer Jobs**: super-admin cross-customer jobs now force global templates only (`customer_id = 0`) instead of using first device's customer
+- **Backup File Prefix**: backup files on devices now use `optiwize-export-` / `optiwize-backup-` prefix to avoid deleting user files during cleanup
+- **Backup Worker Panic Recovery**: added panic recovery in worker goroutines to prevent semaphore slot leaks
+- **Backup Scrubber SQL**: replaced `fmt.Sprintf` interval injection with parameterized query (`$1 * interval '1 day'`)
+- **Confguard Worker**: added error logging to 9 unchecked `ExecContext` calls (status updates, rollback activation, error setting)
+- **Confguard Rollback**: replaced blind goroutine + 3s sleep with channel + 15s timeout for `/system backup load` command
+- **Confguard S3 Timeout**: added 30s context timeout on S3 `PutObject` operations
+- **Elastic IP Validation**: added `net.ParseCIDR()` validation on IP/subnet URL parameters
+- **Elastic IP Region ID**: added numeric validation on `regionID` URL parameter
+- **Template Promote/Demote**: replaced manual role string checks with `CheckIfAdmin()` middleware
+- **Template SQL Precedence**: fixed `WHERE customer_id = $1 OR customer_id = 0 AND visible = true` operator precedence with explicit parentheses
+- **Announcement Migration**: made 142 idempotent with IF EXISTS/UPDATE pattern
+- **Device Credentials**: replaced `math/rand` with `crypto/rand` for device username/password generation
+
+
+### [2.73.0] - 2026-03-27
+
+#### Added
+
+- **Provisioning Job/Task System** — complete replacement of the old Batch/Pipeline system:
+  - **Job**: primary execution unit with target devices, scheduling, and a single associated task
+  - **Task types**: Single Template, Pipeline (ordered sequence of templates), Raw Code Block (inline MikroTik script)
+  - **Scheduling**: Immediate, Scheduled (future date/time), Recurring (daily, weekly, monthly)
+  - **Pipeline Templates**: reusable standalone definitions of ordered template sequences with step conditions (`on_success`, `on_any`, `always`). Min 2 steps per pipeline. Lock protection prevents edit/delete while active jobs reference them.
+  - **Job metrics**: Completion %, Success %, new `partial` status for mixed-result jobs
+  - **Retry**: re-run failed/skipped devices only (`failed`, `skipped`, `failed_and_skipped`)
+  - **Dependency chaining**: chain jobs via "Execute after" (`parent_job_id`)
+  - **Window end time**: optional execution time limit
+  - **Safe Execution**: automatic pre-execution backup, auto-rollback on error, HTTP callback with result, cleanup after success
+  - **Job Worker** (new container `job-worker`): Redis Streams-based external worker for provisioning execution. Consumer group with `XAutoClaim` for orphaned messages. Configurable concurrency. Graceful shutdown. Feature flag `JOB_EXECUTION_MODE=internal|external`.
+  - **Observability**: Prometheus metrics on port 9091, Grafana dashboard with 13 panels (throughput, latencies p50/p95/p99, error rate, queue depth, success rate)
+  - **Canary Releases**: progressive rollout strategy with configurable stages (e.g. 5%→25%→50%→100%), manual advance between stages, auto-pause on failure threshold, optimistic locking, compatible with safe execution
+  - **3 new permissions**: `provision:job_manage`, `provision:job_view`, `provision:pipeline_template_manage`
+  - **3 canary permissions**: `provision:canary_advance`, `provision:canary_abort`, `provision:canary_rollback`
+  - **Device job history**: "Jobs" button on device list to see all jobs involving a specific device
+
+- **S3-Based Backup System** — replacing local filesystem/FTP:
+  - Supports path-style (SeaweedFS) and virtual-hosted (Hetzner Object Storage) S3 endpoints
+  - Backup files include device name (sanitized slugs) to avoid duplicates
+  - Device move across customers preserves backups (S3 prefix rename)
+  - **Backup Worker** (new container `backup-worker`): Redis Streams queue, parallel processing, retry logic (max 5), dead-letter queue, Prometheus metrics, Grafana dashboard
+  - **Backup Scrubber** (new container `backup-scrubber`): two-phase delete with configurable expiry (`API_BACKOFFICE_BACKUP_EXPIRY_DAYS`, default 7)
+  - **Compare Backups**: side-by-side diff of two backup snapshots
+  - **View Backup**: read-only viewer for individual backup files
+  - Backup result notifications via Redis Streams
+
+- **Configuration Guard (Confguard)** — configuration drift detection:
+  - Lock a device config to a known-good checksum
+  - Periodic checks (configurable via `CONFGUARD_CHECK_CRON`, default every 30 min)
+  - Drift detection with diff comparison, re-lock to accept current config
+  - **Confguard Worker** (new container `confguard-worker`): Redis Streams queue, Prometheus metrics
+  - **Rollback**: one-click rollback to locked configuration (ramdisk on ROS7, flash on ROS6)
+  - **Confguard History**: append-only audit log per device with timeline
+  - Download confguard config snapshot, ROS6 support
+  - Device follows across customers — confguard state preserved on device move
+  - **6 new permissions**: `confguard_list`, `confguard_activate`, `confguard_deactivate`, `confguard_relock`, `confguard_history`, `confguard_rollback`
+
+- **Elastic IP Rework** — admin panel and ACK workflow:
+  - **Elastic IP Admin Panel** (`ElasticIpAdmin.vue`): super-admin page with stat cards, bar chart per region, full-text search, group/sort, CSV import, delete with SDWAN binding validation
+  - **ACK Workflow**: `pending`→`locked`→`acked`/`cancelled`/`unsatisfiable`, lock/unlock mechanism, ACK from free IPs or via IP generator, semantic status badges, request history
+  - **Notifications with reference tracking**: `reference_id` column, in-place updates, region info included
+  - **Customer-facing**: cancel pending requests, view request history, improved table layout
+
+- **OOB Fetch Channel** — out-of-band emergency device management when VPN is down:
+  - Devices poll the platform via HMAC-authenticated HTTP (`POST /oob/poll` with `X-OOB-Token` header)
+  - Sequential command queue with base64-encoded delivery and output capture via `:execute`
+  - Real-time telemetry: CPU, memory, uptime, RouterOS version, VPN status, source IP
+  - Configurable poll interval (5-3600s), auto-applied on device scheduler
+  - Stale delivery expiry (5 min timeout), result reporting with base64-encoded output
+  - GUI panel: telemetry dashboard, emergency command editor (Monaco), command queue with re-queue, output viewer modal
+  - OOB telemetry feeds into device availability check (cron health integration)
+  - **Two variants**: ROS7 (full: telemetry + commands), ROS6 (telemetry only — no `:convert` available for base64)
+  - Auto-installed during device onboarding, token backfilled at API startup for existing devices
+  - OOB poll script fetched from API at runtime (`/onboarding/:configUrl/oob-script?ros=N`) — avoids ROS6 parse errors
+  - Dashboard: command panel and queue hidden on ROS6 devices with info banner
+  - **3 new permissions**: `oob_view`, `oob_command`, `oob_config`
+
+- **Template Editor** — Monaco Editor with MikroTik RSC language support:
+  - Custom `mikrotik-rsc` language with full syntax highlighting
+  - Dark theme (`mikrotik-dark`) tuned for RouterOS scripts
+  - Autocomplete for `<<variable>>` placeholders and `$variable` references
+  - Variable management dialog (add, edit, remove, nesting support)
+  - **RSC Script escape API** (`POST /templates/escape`): stateless utility for MikroTik script escaping
+
+#### Changed
+
+- **Provisioning architecture**: completely redesigned from Batch/Pipeline to Job/Task with new DB tables
+- **Removed FTP container** (`ftp`) — replaced by S3 storage
+- **Removed PgBouncer container** (`pgbouncer`) — direct Postgres connections
+- **Removed `backup_url` column** from devices table
+- **Removed `BACKUP_DIRECTORY` env var** — replaced by S3 configuration
+- **Subnet request insert** now returns request ID (`RETURNING id`) for reference tracking
+
+#### Fixed
+
+- **Elastic IP Subnet Request**: Fixed 500 error on `GET /customers/:customerID/elasticIp/subnetRequest/:regionID/:subnet` caused by defunct Jira integration
+
+#### Removed
+
+- **Jira Integration**: Removed `createJiraTicket` function and `JIRA_URL`/`JIRA_TOKEN` env vars
+- Old provisioning system: `provisioning_batches`, `provisioning_batch_devices`, `provisioning_pipelines`, `provisioning_pipeline_steps`
+- Old provisioning permissions: `provision:batch_history_view`, `provision:batch_detail_view`, `provision:batch_cancel`, `provision:pipeline_manage`
+- Old frontend pages: ProvisionHistory, ProvisionProgress, PipelineCreate, PipelineHistory, PipelineProgress
+
+
+### [2.72.0] - 2026-03-12
+
+#### Added
+- **Command Palette (Cmd+K / Ctrl+K)**: New global shortcut in Webpanel to quickly search and navigate through dashboard pages.
+- **License Status**: New dedicated page (`/licenses/status`) to transparently monitor usage and expiration of your subscription licenses.
+- **Update Manager (On-Premise Only)**: New integrated system for on-premise installations that ensures automatic and secure reception of software updates.
+
+#### Changed
+- **Customer Search**: Added an 'X' button to quickly clear the customer search in the top navigation bar.
+
+#### Fixed
+- **Webwinbox**: Fixed an issue causing different Winbox versions to open for the same session.
+
+
 ### [2.71.0] - 2026-03-03
 
 #### Added
