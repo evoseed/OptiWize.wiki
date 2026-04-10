@@ -17,6 +17,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2-75-0] - 2026-04-10
+
+#### Added
+
+- **Platform Overview (super-admin)**: KPI cards (total/online/offline + trend), health gauge, service coverage, top 10 customers, ROS & model distribution, tenant heatmap, top 10 offline devices
+- **Platform Insights (super-admin)**: resource saturation (CPU/MEM), ConfGuard drift, uptime stability, offline aging, deployment velocity
+- **Per-Customer Widgets (all users)**: service coverage, ROS & model distribution, ConfGuard drift, offline aging, resource saturation, uptime stability
+- **Monthly Trend Charts**: 30-day trend alongside existing weekly and yearly
+- **Filters**: searchable tenant dropdown + status filter (online/offline)
+- **Auto-Refresh**: 60s countdown with LIVE indicator, pauses on hidden tab
+- **Help Tooltips**: "?" icon on every chart with detailed explanation
+- **Drag & Drop**: reorderable dashboard sections with localStorage persistence
+- **Compact Mode**: reduced spacing for NOC/wall displays
+- **Keyboard Shortcuts**: R=refresh, C=compact, Ctrl+K=search tenant
+- **Fullscreen Charts**: expand icon on distribution tables
+
+#### Changed
+
+- Replaced Chartist.js with ApexCharts (animations, tooltips, gradients)
+- Redesigned all cards and chart containers (custom components, no template headers)
+- Replaced `<a href>` links with `<router-link>`
+
+
+### [2.74.1] - 2026-04-09
+
+#### Added
+
+- **Provisioner Transaction-Based Creation**: provisioner creation now uses a database transaction to ensure atomicity of provisioner record + IP pool insertion
+- **Confguard Cron Countdown**: live countdown timer in confguard toolbar showing time until the next automated drift check, calculated server-side from `CONFGUARD_CHECK_CRON` via new `GET /confguard/schedule` endpoint
+- **Confguard Force Check All**: new "Check All" button (super-admin only) to force an immediate drift check on all active confguard devices for the selected customer via new `POST /customers/:customerID/confguard/check-all` endpoint
+
+#### Fixed
+
+- **Provisioner IP Insert**: cast text literals to `inet` type in provisioner IP bulk insert query — fixes 400 error on provisioner creation
+
 ### [2.74.0] - 2026-04-08
 
 #### Fixed
