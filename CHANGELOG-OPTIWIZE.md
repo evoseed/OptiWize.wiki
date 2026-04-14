@@ -17,6 +17,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2-76-0] - 2026-04-13
+
+#### Added
+
+- **Bulk C.Guard Activate/Deactivate (admin)**: new admin endpoints with preview dialog showing eligibility counts before execution. Supports filter-based and explicit device selection across all customers/tenants
+- **Bulk Device Delete (admin)**: new admin endpoint with preview dialog. Async execution with full cleanup flow (monitoring, backup, RADIUS)
+- **Selection Banner**: contextual action bar appears when devices are selected, showing count and available actions (Create Job, Quick Launch, C.Guard Lock/Unlock, Delete, Clear)
+- **Row Highlighting**: selected devices are visually highlighted with blue background when using bulk selection
+- **RouterOS Version Slider**: replaced broken custom slider with noUiSlider component (same as template editor), with editable min/max version inputs
+
+#### Changed
+
+- **Device List Toolbar**: restructured into 3 layers — primary toolbar (Add/Refresh), selection bar (toggle + Select All/Customer), contextual banner (actions on selection)
+- **All Customers Toggle**: moved from standalone position at page top into selection bar, next to Select All/Select Customer buttons
+- **Advanced Filters Layout**: split into separate rows — ROS slider + IP search, then Monitor/Backup/Confguard/Direct each in its own 25% column
+- **Quick Launch**: fixed bulk selection support in admin mode — shows correct device count, uses cross-customer endpoint for ID resolution
+- **Per-Page Options**: removed "All" option to prevent loading thousands of devices at once (max 500)
+- **Elastic IP Admin**: fixed broken page layout by replacing md-layout flex wrapper with block container
+- **Button Labels**: "Select All" → "Select All Devices", "Select Customer" → "Select Customer's Devices"
+
+#### Fixed
+
+- Switch toggle "All Customers" was aligned left instead of right
+- RouterOS version slider was non-functional inside md-field wrapper
+- Elastic IP Admin page cards displayed horizontally instead of vertically
+- C.Guard and Delete buttons did not work with virtual bulk selection (selectionMode)
+- Quick Launch showed "no devices selected" when using Select All in admin mode
+
+
 ### [2-75-0] - 2026-04-10
 
 #### Added
