@@ -17,6 +17,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2-78-0] - 2026-04-17
+
+#### Added
+
+- **Device Notes** — You can now attach a free-text note to any device. Notes are visible in the creation wizard, the edit form, and the device list (hover the note icon to preview the content). You can also search devices by note text from the filter toolbar.
+- **Address & location on devices** — A new Address field with real-time autocomplete lets you find any location by typing a street, city, or place name. Selecting a result automatically fills in the GPS coordinates. The address is shown directly under the device name in the list.
+- **GPS Coordinates & interactive map preview** — Devices can now store latitude and longitude. Coordinates can be entered manually or filled automatically from the address field. Clicking the map icon (in the edit form or the device list) opens a full interactive map showing the device's position. In the edit form, the pin is **draggable** — move it to the exact spot and click "Save position" to update the coordinates.
+- **Device Map** — The Dashboard now includes an interactive map showing all your devices that have GPS coordinates, displayed on OpenStreetMap. Each pin is color-coded: **green** = online, **red** = offline, **gray** = not yet provisioned. Click a pin to see the device name, status, last contact time, and address. What you see adapts to your role: super-admins see the entire fleet, admins see their tenant's devices, users see their own customer's devices.
+- **CSV Export** — The device list now has an "Export CSV" button in the toolbar. It downloads the currently visible devices as a spreadsheet file, including all columns plus notes, address, and GPS coordinates.
+- **Active filter counter** — When you have filters applied in the device list, the filter panel header now shows exactly how many are active (e.g. "2 active filters"), so you always know at a glance whether your view is filtered.
+- **Troubleshooting — improved results and smarter inputs** — The Troubleshooting page has been redesigned with a cleaner two-panel layout (tool selector on top, results below). Ping now shows a summary bar with packet count, min/avg/max round-trip time, packet loss, and overall status. The Ping, Traceroute, and Bandwidth Test tools now include a source address selector that shows the device's actual IP interfaces, so you no longer need to type the address manually. Ping and Traceroute also have an interface selector. Bandwidth Test direction now shows plain labels (Download / Upload) instead of raw codes.
+- **WebWinBox — Dark mode** — WebWinBox now automatically matches your operating system's dark or light theme preference.
+- **WebWinBox — Security hardening** — This release includes several security improvements to the WebWinBox component that tighten isolation between sessions and reduce the attack surface: session-level process isolation, file system restrictions, blocked auto-update channel, and environment variable filtering. See the Technical Notes section for details.
+
+#### Changed
+
+- **WebWinBox — updated internals** — The WebWinBox container has been rebuilt on a more modern and leaner base (Debian 13), with Wine upgraded to version 10 and WinBox4 updated to v4.1. The result is a smaller, faster image with better compatibility.
+- **Confguard — date column** — The "Last Checked" column is now wider and no longer wraps on smaller screens.
+
+#### Fixed
+
+- **Device list — online/offline filter not working** — The "Online" filter was incorrectly returning zero results even when devices were actively communicating. This was caused by a timezone mismatch in the underlying query. Fixed.
+- **Device list — model filter not working** — The model filter required an exact match (including correct casing), making it nearly impossible to use in practice. It now works as a partial, case-insensitive search, consistent with the other filter fields.
+
+
+### [2-77-0] - 2026-04-15
+
+#### Added
+
+- **Elastic IP Audit**: new compliance-grade audit page for tracking all elastic IP assignments, with current state, full history, and point-in-time queries (ElasticIpAudit.vue)
+- Added CMD+K command palette entry for quick access to Elastic IP Audit page 
+
+
+#### Fixed
+
+- **Critical**: Replaced `panic()` with proper error handling in WireGuard key generation to prevent server crashes on failure (controller/sdwan.go)
+- **Elastic IP Audit**: fixed SQL bug in `GetFullAuditHistory` where `region_name` column did not exist in the base table (only in the VIEW); fixed to use `COALESCE(r.name, '')` via JOIN (pgsql_elastic_ip_audit.go)
+- **Webpanel layout fixes**: added `tag="div"` to `ValidationObserver` instances to prevent form collapse; added missing `md-size-100` classes; removed redundant wrapper div in `ListPolicies.vue`; fixed orphaned CSS in `Stats.vue` and `Licenses.vue` that caused layout corruption.
+
 ### [2-76-0] - 2026-04-13
 
 #### Added
