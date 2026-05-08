@@ -84,6 +84,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Login and user management — case-insensitive usernames and emails** — Users can now log in regardless of how they capitalize their username or email address. Usernames and email addresses are stored and compared in a case-insensitive manner across all operations (login, registration, profile update, password reset), preventing duplicate accounts caused by inconsistent casing.
 - **Job Worker — reliable error reporting in safe execution** — Addressed an issue where job execution could fail silently due to errors in user-provided templates. The worker now reliably captures and reports template errors (from ROS 7.13+), ensuring that deployment failures are properly logged and visible in the UI.
 
+---
+
 ### [2-78-0] - 2026-04-17
 
 #### Added
@@ -108,6 +110,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Device list — online/offline filter not working** — The "Online" filter was incorrectly returning zero results even when devices were actively communicating. This was caused by a timezone mismatch in the underlying query. Fixed.
 - **Device list — model filter not working** — The model filter required an exact match (including correct casing), making it nearly impossible to use in practice. It now works as a partial, case-insensitive search, consistent with the other filter fields.
 
+---
 
 ### [2-77-0] - 2026-04-15
 
@@ -122,6 +125,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Critical**: Replaced `panic()` with proper error handling in WireGuard key generation to prevent server crashes on failure (controller/sdwan.go)
 - **Elastic IP Audit**: fixed SQL bug in `GetFullAuditHistory` where `region_name` column did not exist in the base table (only in the VIEW); fixed to use `COALESCE(r.name, '')` via JOIN (pgsql_elastic_ip_audit.go)
 - **Webpanel layout fixes**: added `tag="div"` to `ValidationObserver` instances to prevent form collapse; added missing `md-size-100` classes; removed redundant wrapper div in `ListPolicies.vue`; fixed orphaned CSS in `Stats.vue` and `Licenses.vue` that caused layout corruption.
+
+---
 
 ### [2-76-0] - 2026-04-13
 
@@ -151,6 +156,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - C.Guard and Delete buttons did not work with virtual bulk selection (selectionMode)
 - Quick Launch showed "no devices selected" when using Select All in admin mode
 
+---
 
 ### [2-75-0] - 2026-04-10
 
@@ -174,6 +180,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Redesigned all cards and chart containers (custom components, no template headers)
 - Replaced `<a href>` links with `<router-link>`
 
+---
 
 ### [2.74.1] - 2026-04-09
 
@@ -186,6 +193,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Fixed
 
 - **Provisioner IP Insert**: cast text literals to `inet` type in provisioner IP bulk insert query — fixes 400 error on provisioner creation
+
+---
 
 ### [2.74.0] - 2026-04-08
 
@@ -204,6 +213,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Disconnect Overlay**: shows "Disconnected for inactivity" when session is terminated, prevents noVNC reconnect attempts
 - **Signal Handler**: graceful SIGTERM/SIGINT shutdown
 
+---
 
 ### [2.73.1] - 2026-04-01
 
@@ -232,6 +242,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Announcement Migration**: made 142 idempotent with IF EXISTS/UPDATE pattern
 - **Device Credentials**: replaced `math/rand` with `crypto/rand` for device username/password generation
 
+---
 
 ### [2.73.0] - 2026-03-27
 
@@ -322,6 +333,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Old provisioning permissions: `provision:batch_history_view`, `provision:batch_detail_view`, `provision:batch_cancel`, `provision:pipeline_manage`
 - Old frontend pages: ProvisionHistory, ProvisionProgress, PipelineCreate, PipelineHistory, PipelineProgress
 
+---
 
 ### [2.72.0] - 2026-03-12
 
