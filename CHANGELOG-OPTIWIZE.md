@@ -17,6 +17,73 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2-81-0] - 2026-05-08
+
+#### Added
+
+- **Supout — MikroTik Diagnostic Snapshots** — A new Supout page (`/supout`) lets you collect and view MikroTik support output files (`.rif`) directly from the platform. Click **Run** on any device to trigger an acquisition; the system downloads and unpacks the support file, retaining the last 3 snapshots per device. Text artifacts can be viewed inline; all artifacts can be downloaded. The acquisition can also be triggered from the device Troubleshooting page.
+- **CVE Exposure Monitoring** — Each device in the device list now shows a CVE status badge: **red** (`CVE: N`) = exposed, **green** (`CVE: OK`) = clean, **grey** (`CVE: ?`) = not yet scanned. Clicking the badge opens a detail dialog with active CVEs, CVSS scores, severity labels, and a **Download PDF** button for a print-ready report. Both dashboards now include a **CVE Exposure** donut chart. A nightly cron job syncs CVE data from NVD API v2.0 and MikroTik's security advisory page.
+- **CVE NVD Status** — Each CVE shows a color-coded `vulnStatus` badge (`Analyzed`, `Modified`, `Awaiting Analysis`, `Deferred`, `Rejected`).
+- **Dashboard — Device Map** — An interactive map is now included in Platform Overview (filtered by role) and Customer Stats (scoped to the selected customer). Pins are color-coded by device status.
+- **Dashboard — Permission Inspector** — Super-admins can activate "Show Permissions" from the dashboard toolbar: each section and chart shows an orange border with the controlling permission name.
+- **Diagnostics Console — dark UI** — The Troubleshooting page Diagnostics Console has been redesigned with a dark glassmorphism theme with dedicated chart components for Ping, Bandwidth, and Traceroute.
+
+#### Changed
+
+- **Dashboard — role-aware visibility** — Super-Admin sees Platform Overview + Tenant Overview + Customer Stats; Admin sees Tenant Overview + Customer Stats; User sees only Customer Stats.
+- **Dashboard — charts reorganized** — Insight charts in a consistent 3+3 grid: row 1 (Confguard Drift, CVE Exposure, Offline Aging), row 2 (Device Stability, Resource Saturation, Deployment Velocity). All chart cards support collapse/expand.
+- **Dashboard — Health Gauge colors** — Adaptive by threshold: < 50% red, 50–70% orange, 70–90% yellow, ≥ 90% green.
+- **CVE source links** — Each CVE shows two source links: **NVD** and **CVE.org**.
+- **Device list — CVE Exposure filter** — New advanced filter with options: All / Yes / No / Not scanned.
+
+#### Fixed
+
+- **RouterOS version filter** — The advanced filter for RouterOS version now uses semantic integer-array comparison in PostgreSQL, fixing incorrect results for versions like `7.10.x` vs `7.9.x`.
+- **Pipeline — post-reboot callback naming** — The post-reboot scheduler/script name now includes the step ID, preventing removal by a concurrent cleanup from a parallel step.
+
+---
+
+### [2-80-0] - 2026-04-28
+
+#### Added
+
+- **Run After Jobs** — A job can now be configured to start automatically as soon as another job completes (regardless of outcome). Useful for chaining operations: e.g. run a firmware update, then automatically apply a configuration template once it finishes.
+- **Template output capture** — Scripts can use `:return "value"` to surface a result string directly in the job progress view. The output is shown in the "Error / Output" column on success rows and included in CSV exports.
+
+#### Changed
+
+- **Safe execution — RouterOS 6.x / 7.x compatibility** — The safe execution scaffold (backup + rollback) is now compatible with RouterOS 6.x and no longer requires RouterOS 7.x+. Version detection happens at runtime on the device.
+- **Job delivery — unified via job-worker** — All provisioning jobs are now dispatched through Redis and executed exclusively by job-worker. The `JOB_EXECUTION_MODE` environment variable has been removed.
+- **Job Progress — "Error / Output" column** — The "Error" column is renamed "Error / Output". On success rows that returned a value via `:return`, the output is shown in green monospace with a copy button.
+- **Device list — job execution hint** — A persistent hint bar guides users to select one or more devices to access the CREATE JOB and QUICK LAUNCH buttons.
+- **Pipeline Templates — step condition UI** — The condition selector is hidden on the first step. Steps 2+ show a descriptive line explaining what the selected condition does.
+
+#### Fixed
+
+- **Pipeline deployment across customers** — A super-admin can now deploy a pipeline template owned by one customer on devices of a different customer without receiving a "template not found" error.
+- **Device list — tenant filter for super-admin** — The tenant filter dropdown now shows all tenants in the system, not just those present on the current page.
+- **Retry — automatic redirect** — After retrying a failed job, the UI navigates automatically to the new job without an intermediate dialog.
+- **Raw script preview** — In the job detail page for `raw_script` jobs, a "View Raw Script" button shows the executed MikroTik script with syntax highlighting.
+- **Job history — parent job link** — The Job Progress page now shows a link to the parent job when `run_after_job_id` is set.
+
+---
+
+### [2-79-0] - 2026-04-22
+
+#### Changed
+
+- **Faster page loading** — All list and table pages now display an animated content skeleton while data loads from the server. This eliminates blank white flashes and makes the interface feel noticeably more responsive, especially on slower connections.
+- **Device list — search always visible** — The search bar and per-page selector remain visible even when a search or filter returns no results. A clear "No devices found" message now appears below the toolbar instead of hiding the controls entirely.
+- **"No results" messages** — The device list and template list now show a styled empty-state message when a search returns no matches, instead of silently showing an empty table.
+- **SDWAN wizard — improved layout** — Fields in the SDWAN provisioning wizard (Description, SDWAN type, Concentrator, Elastic IP) are now stacked in a single column for a cleaner, more readable layout. The Description field uses the full available width.
+- **Command Palette — new shortcuts** — Job History, Canary Analytics, and Pipeline Templates are now reachable via the Command Palette (Cmd+K / Ctrl+K). The palette also supports keyword-based search for faster navigation.
+- **Pipeline Templates — syntax-highlighted step previews** — Step previews in the Pipeline Template list now use the Monaco editor with MikroTik RSC syntax highlighting instead of a plain text block.
+
+#### Fixed
+
+- **Login and user management — case-insensitive usernames and emails** — Users can now log in regardless of how they capitalize their username or email address. Usernames and email addresses are stored and compared in a case-insensitive manner across all operations (login, registration, profile update, password reset), preventing duplicate accounts caused by inconsistent casing.
+- **Job Worker — reliable error reporting in safe execution** — Addressed an issue where job execution could fail silently due to errors in user-provided templates. The worker now reliably captures and reports template errors (from ROS 7.13+), ensuring that deployment failures are properly logged and visible in the UI.
+
 ### [2-78-0] - 2026-04-17
 
 #### Added
