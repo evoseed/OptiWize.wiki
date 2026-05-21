@@ -17,6 +17,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2-82-0] - 2026-05-21
+
+#### Added
+
+- **Login/Sidebar background** — Two new environment variables (`VUE_APP_LOGIN_BG`, `VUE_APP_SIDEBAR_BG`) allow choosing custom background images for the login page and the sidebar.
+
+#### Changed
+
+- **Command Palette (Cmd+K)** — CVE Management and Supout added to the quick-navigation list.
+
+#### Fixed
+
+- **Tenant/Customer deletion** — `DELETE /tenants/:id` no longer returns HTTP 500 due to FK constraint violations. A structured cleanup orchestrator deprovisions external resources (SDWAN, Wireguard, Zabbix, S3) before the DB delete.
+- **Export CSV / C-Guard badge / CVE badge permissions** — These device-list actions now correctly enforce their respective permissions (`device:device_export_csv`, `device:confguard_badge`, `device:cve_badge`).
+- **CVE Management permissions** — The CVE Management page now requires a dedicated `cve:cve_list` permission instead of the incorrect `device:device_list`.
+- **API Documentation (Scalar)** — `/api-docs/v1` is accessible again; duplicate path in `openapi.yaml` fixed, Scalar now bundled locally.
+- **Content Filtering** — Activation error message no longer exposes FlashStart API details to the client.
+
+---
+
 ### [2-81-0] - 2026-05-08
 
 #### Added
