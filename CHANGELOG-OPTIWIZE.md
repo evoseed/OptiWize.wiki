@@ -17,6 +17,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2-83-0] - 2026-05-28
+
+#### Added
+
+- **CORE / CORE PLUS plan tiers** — A new commercial distinction is introduced at tenant level. **CORE** (default) includes all existing features. **CORE PLUS** unlocks the full Job System (scheduled, recurring, canary jobs) and Pipeline Templates. The plan is assigned per-tenant via the Licenses admin page. CORE tenants see an upgrade notice when accessing CORE PLUS features.
+
+#### Fixed
+
+- **Radius (overlay disk saturation)** — Disabled the `detail` and `unix` accounting modules in FreeRADIUS; they were writing unrotated files directly on the container overlay, accumulating up to ~849 MB and ~3.2 GB respectively in production.
+- **Traefik (overlay disk saturation)** — Removed `accessLog.filePath` from `traefik.yml.template`; access logs now write to container stdout (capped by Docker's `json-file` driver at 10 MB / 3 files). In production the file had reached ~1.7 GB in 2 months.
+- **Webwinbox (Wine tmp leak)** — Added cleanup of orphaned wineserver socket directories (`/tmp/wine-XXXXXX/server-<dev>-<inode>/`) at session end; Wine was leaving one directory per session without removing it.
+- **Webwinbox (SQL injection)** — `retrieveDeviceData` now uses a parameterized query; previously `device_id` from the HTTP query string was interpolated via `fmt.Sprintf`.
+- **Webwinbox (Xvfb retry loop)** — Fixed reuse of a consumed `*exec.Cmd` in the Xvfb/x11vnc retry loop; from the second iteration `Output()` always returned `"exec: already started"`.
+- **Webwinbox (race condition)** — The Wine prefix cleanup goroutine now checks the session generation before acting; previously it could destroy the prefix of a concurrently started session on the same slot.
+
+---
+
 ### [2-82-0] - 2026-05-21
 
 #### Added
