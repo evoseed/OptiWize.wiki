@@ -17,6 +17,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2-87-0] - 2026-07-22
+
+#### Added
+
+- **Device Detail hub** — One consolidated page per device: info, live telemetry, monitoring charts (1h/6h/24h/7-day, fullscreen), live MikroTik system info (resources, interfaces, DHCP leases, users), device logs, CVE exposure, ConfGuard drift, plus quick access to OOB, troubleshooting and job history.
+- **Light / dark theme** — Profile appearance preference (System, Light, Dark) applied across the whole web panel.
+- **Welcome tour** — Guided first-login tour of the main areas, replayable from the profile.
+- **Single sign-on** — Sign in with Google, Microsoft or GitHub (per-user opt-in) in addition to local username + password.
+- **Acknowledge all announcements** — Confirm all pending announcements at once (`POST /announcements/ack-all`).
+- **New interface languages** — Spanish (ES) and Bahasa Indonesia (ID).
+
+#### Changed
+
+- **Add Device** — Template tab removed; the device is validated and created directly from the main form.
+
+#### Fixed
+
+- **SDWAN route-flap "no such item"** — `sdwan-wimi` and `sdwan-check-tunX` resolve routes by stable selector at action time, eliminating the unhandled exception and the stale-lock "failsafe triggered" messages.
+- **New template missing from Quick Launch** — Template CRUD now invalidates the session cache so the Quick Launch dropdown updates immediately, no reload.
+- **ConfGuard actions on small viewports** — Restore/Diff/History and other actions stay accessible; full text labels shown.
+- **Multiple device groups** — Shown as distinct badges instead of a single comma-joined element.
+- **Cross-locale cleanup** — Removed a duplicate key, closed unbalanced HTML tags, fixed broken Google Authenticator URLs, restored placeholder parity across `en`/`it`/`id`/`es`.
+
+#### Security
+
+- **SDWAN log ingest authenticated** — `POST /customers/:customerID/sdwan/log/:contractID` now authenticates devices with their per-device OOB token bound to the contract; body capped at 64 KiB, max 200 entries per POST. Closes an unauthenticated cross-tenant write / IDOR and an unbounded-body DoS.
+
+---
+
 ### [2-86-0] - 2026-06-17
 
 #### Added
