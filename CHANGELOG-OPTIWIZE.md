@@ -17,6 +17,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2-88-0] - 2026-08-04
+
+#### Security
+
+- **Session-bound device access** — Console (CLI), Winbox (GUI) and Troubleshooting no longer carry the access credential in the link: the panel mints a short-lived, single-use ticket and the target service authorizes it against the logged-in session, so a copied URL cannot be reopened, shared or used from another browser.
+- **Device-access authorization hardened** — Ownership and per-user device-access permission are revalidated when the ticket is redeemed, not only when it is issued, so a revoked user loses access immediately.
+- **Rate-limited access-link minting** — Ticket generation is throttled per client.
+- **Whitelabel SSO gate** — The SSO provider list and login redirect are served only on the canonical host (the host of `SSO_BASE_URL`), so customers on their own domain no longer see the operator's Google/Microsoft buttons.
+- **Log injection prevention on SSO login** — The `provider` path parameter is sanitised before logging.
+
+#### Changed
+
+- **Access-token lifetime is now 15 minutes** — `ACCESS_TOKEN_DURATION` is read as minutes, so the shipped `900` meant 15 hours; templates now set `15`. Refresh-token lifetime unchanged, sessions continue via silent refresh.
+- **Isolated Winbox session per browser tab** — Concurrent Winbox tabs no longer interfere; live tab sessions are bounded by the new optional `WEBWINBOX_MAX_WEB_SESSIONS`.
+- **Winbox session resolution capped at 3840x2160** — Previously clamped only from below, so it followed whatever size the client requested.
+- **Compressed database backups** — `cron_db_backup.sh` pipes `pg_dumpall` through `pigz -p 4` (fallback `gzip`), producing `*-dbbackup.sql.gz`.
+- **Release announcements expire after 2 weeks** — Inserted with `end_time = start_time + 14 days` instead of no expiry. Announcements from earlier releases, which never expired, are closed by migration `189`; announcements created from the admin UI are not touched.
+
+#### Fixed
+
+- **Winbox stops starting after a few dozen sessions** — Each closed session leaked SysV shared-memory segments; after ~50-66 opens the container exhausted `kernel.shmmni` and every new session failed with "x11vnc is not accepting connections yet". Segments are now released on close and a background sweep reclaims what a hard kill leaves behind.
+- **Winbox session shutdown killed no process** — With more than one screen-sharing process on a slot the kill command was malformed, leaving the slot occupied.
+- **Winbox start failures were invisible** — The reason reported on exit is logged instead of discarded, and the logged retry count matches the attempts actually made.
+- **Spurious logouts under concurrent requests** — The web panel shares a single token refresh across simultaneous calls (e.g. Troubleshooting "Run All").
+- **Console service startup** — `webssh` starts reliably and answers `503` when its database backend is unreachable, instead of a misleading authorization error.
+- **Light theme readability** — Login card and Device Detail shell corrected in light mode.
+
 ### [2-87-0] - 2026-07-22
 
 #### Added
