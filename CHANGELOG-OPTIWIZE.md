@@ -32,7 +32,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Access-token lifetime is now 15 minutes** — `ACCESS_TOKEN_DURATION` is read as minutes, so the shipped `900` meant 15 hours; templates now set `15`. Refresh-token lifetime unchanged, sessions continue via silent refresh.
 - **Isolated Winbox session per browser tab** — Concurrent Winbox tabs no longer interfere; live tab sessions are bounded by the new optional `WEBWINBOX_MAX_WEB_SESSIONS`.
 - **Winbox session resolution capped at 3840x2160** — Previously clamped only from below, so it followed whatever size the client requested.
-- **Compressed database backups** — `cron_db_backup.sh` pipes `pg_dumpall` through `pigz -p 4` (fallback `gzip`), producing `*-dbbackup.sql.gz`.
 - **Release announcements expire after 2 weeks** — Inserted with `end_time = start_time + 14 days` instead of no expiry. Announcements from earlier releases, which never expired, are closed by migration `189`; announcements created from the admin UI are not touched.
 
 #### Fixed
