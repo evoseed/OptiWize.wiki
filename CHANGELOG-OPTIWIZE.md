@@ -17,6 +17,194 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## Version
 
+### [2-91-0] - 2026-10-14
+
+SLA uptime reports, at MikroCloud parity. The recorder, the report emails and the WAN probe start off:
+switch them on per installation (UPGRADE).
+
+#### Added
+
+- **SLA reports** — Downtime, availability and breaches of a 75-100% target per device and fleet, for periods up to a year, with honest data coverage (Core Plus).
+- **Availability recorder** — The new sla-worker service records the outages of monitored devices from Zabbix, with up to a year of history.
+- **Availability timeline** — The device page shows downs, their cause, restarts and unmeasured time over any range up to 92 days.
+- **Business hours** — Policies on their own local clock add a business hours figure next to the round the clock one.
+- **Saved reports** — Daily, weekly or monthly reports run by themselves at a local time and catch up after an outage.
+- **PDF, email and archive** — Every report gets a PDF under the tenant's brand in four languages, emailed with a private 30 day link and archived.
+- **Device logbook** — Customers note provider faults, works and outages next to the downs they explain; no figure ever changes.
+- **Unmonitored devices** — SLA pages mark devices without monitoring and say whether a report still uses data collected before.
+- **WAN section** — Reports show each uplink's faults, availability, traffic and, where the probe is on, loss, delay and jitter; never device downtime.
+
+#### Fixed
+
+- **Audit log batches** — A binary or truncated request body no longer makes the audit log lose a batch of rows.
+
+---
+
+### [2-90-2] - 2026-10-09
+
+Hotfix release.
+
+#### Fixed
+
+- **WAN Failover wizard** — Step 1 names what blocks the device, such as an unmanaged routing table, instead of always blaming the RouterOS version.
+
+---
+
+### [2-90-1] - 2026-10-07
+
+Hotfix release.
+
+#### Added
+
+- **Forced WAN Failover** — A super-admin can force a WAN Failover slot through the API when the live scan cannot certify it, as on MikroCloud routers.
+- **Manual override notice** — A forced activation shows a read-only notice in the panel and stays editable, reorderable and removable from the web.
+- **WAN Failover diagnosis** — The candidates API can list every interface with the reason it is not offered.
+
+#### Fixed
+
+- **On-premise backups** — On stacks with the bundled S3 storage, the backup scrubber no longer deletes the backups of other devices.
+- **Device file operations** — Moving or renaming a device and the Confguard and supout clean-ups touch only that device's and that customer's files.
+- **WAN Failover callbacks** — Routers no longer log "WANn callback failed" right after a WAN Failover activation.
+
+---
+
+### [2-90-0] - 2026-09-17
+
+#### Added
+
+- **WAN Failover** — Activate it from a wizard, follow live status with per-WAN traffic and events, and get failover and failback alerts.
+- **PPPoE subscribers** — Every device gets a tab listing its subscribers, connected and not, with address, uptime and profile.
+- **Cross-region login** — Multi-region installations resolve which regional instance holds an account, so users no longer have to pick their own region.
+
+#### Security
+
+- **Internal API gate** — An internal gate that opened to anyone when its token was left unset now refuses by default.
+
+#### Changed
+
+- **RouterOS accounts tab** — The tab listing the router's system accounts is renamed to say so, instead of promising subscribers it never showed.
+- **WinBox 4.4 and 3.43** — The in-browser WinBox is updated, and opens in the light or dark theme chosen in the panel.
+
+#### Fixed
+
+- **Monitoring opt-out** — Turning off monitoring alerts silences every subscription of that user, not one, and drifted subscriptions are repaired once.
+- **VPN addresses** — A connected device no longer loses its VPN address to a stale session, and an address already lost comes back within a minute.
+- **Canary rollouts** — Staged rollouts start when scheduled, advance in order, and honour a configurable nightly maintenance window instead of skipping stages.
+- **CVE exposure** — Devices are no longer reported vulnerable to CVEs the release they run already fixes, and real vulnerabilities stopped being hidden.
+- **Upgrade target** — The release a device is told to install is the one on its own RouterOS branch, never a major migration presented as a security patch.
+- **Notification position** — Panel notifications appear where they belong across the interface.
+- **Unreachable VPN devices** — A device connected over OpenVPN but unreachable has its route repaired within a minute, and a replaced session can no longer delete it.
+- **DNS filter lockout** — A device with content filtering enabled keeps resolving its own management tunnel endpoint, so a brief outage no longer locks it out permanently.
+- **Blocklist warm-up** — The filtering resolver retries a failed first warm pass within seconds instead of six hours, and reports ready only once every list is on disk.
+
+---
+
+### [2-89-1] - 2026-09-03
+
+#### Fixed
+
+- **Configuration comparison no longer hangs on large configurations** — both compare
+  pages and the single-backup viewer move to Monaco Editor, with its native find and
+  a gzip-compressed diff response.
+- **ConfGuard compare folds what is not drift** — platform-written commands, blank
+  lines, comments and the self-changing export header collapse into expandable
+  blocks. Nothing is deleted; unified mode still diffs the header.
+- **"Differences Only" is back on both compare pages** — a toggle that collapses
+  every stretch more than three lines away from a real difference.
+- **IP Threat Filter updates converge again** — past `ITF_MAX_DIFF_REMOVES`
+  (default 50) the server sends a full list snapshot instead of a per-address diff:
+  hours become about 43 seconds.
+- **An interrupted update no longer leaves a device behind** — progress is recorded
+  after each list, the re-entrancy guard reads the job table instead of a stale flag,
+  and a list that could not be dropped reports as pending removal.
+- **Backups no longer stop silently on large configurations** — the on-device ramdisk
+  goes from a fixed 5 MB to at most 16 MB, sized to what the device can afford rather
+  than pinned at the ceiling, which used to crash memory-tight routers.
+- **Flash is always the fallback** — at every failure point, for backups and ConfGuard
+  exports alike; ConfGuard's sized-ramdisk boundary drops from RouterOS 7.8 to 7.7.
+- **The DoH/DoT list no longer takes DNS down with it** — a blocklist now carries an
+  enforcement profile beside its content: this one drops ports 443 and 853 only,
+  leaving plain DNS on 53 alone.
+- **DNS filter: the anti-bypass covers the transports it claimed to** — port 853
+  towards any destination and 443 towards known DoH servers, on TCP and UDP,
+  forwarded and router-originated. HTTP/3 and QUIC used to walk past.
+- **"Sync now" on a device that is already healthy** — the action appears whenever a
+  list is actually missing (`7/8`) and disappears at `8/8`, instead of forcing a fake
+  policy edit.
+
+---
+
+### [2-89-0] - 2026-09-01
+
+#### Security
+
+- **Assigning permissions can no longer grant more than you have** — refusals with `403 PERMISSION_AMPLIFICATION`; system/global/other-tenant policy groups untouchable by non super-admins; the panel offers only grantable groups.
+- **42 marketplace-module routes now check the actual permission** — SD-WAN 2.0, Elastic IP, Content Filtering, UAnia Shield, Marketplace requests.
+- **A non super-admin can no longer edit or delete a super-admin, nor change roles ** — an admin saving a super-admin's form used to demote them silently.
+- **Admins could reach customers of other tenants** — ownership is now verified for real; system-customer writes (mutating GETs included) are super-admin only.
+- **Elastic IP release enforces ownership inside the write, and is audited**.
+- **Deleting a device removes all platform scripts from the router** — `oobPoll` no longer survives with its OOB token in clear text.
+
+#### Added
+
+- **DNS Content Filtering** — self-hosted DNS filtering: category blocklists (HaGeZi/UT1/Aegis), per-application blocking via Netify, SafeSearch, custom allow/block domains, automatic CPE provisioning, per-customer fail-closed/fail-open posture. New modules `dns-filter` (filtering resolver) and `dns-resolver` (DNSSEC-validating recursive sidecar — no third party sees customer DNS).
+- **IP Threat Filter** — threat-IP blocklists with policy groups, custom per-customer lists, self-healing pull-based delivery and a server-side provisioning watchdog.
+- **Central license enforcement** — fail-closed license client with hard login block, transactional device caps; the old `optiwize-agent` is decommissioned.
+- **CVE central mirror + Stats V3** — signed central `cve:mikrotik` feed instead of local scraping; hourly per-customer feature snapshot to the central ingest.
+- **Signed-feed freshness & anti-rollback** — expired or rolled-back feed manifests refused, fail-static.
+- **Billing counters and licence quotas for the two new services (12955)**.
+- **Theme switch in the top bar** and an installation backup toolkit (`scripts/backup-scripts/`).
+
+#### Changed
+
+- **Licence quantities: unlimited is empty, `0` denies** — the migration converts existing values so nothing changes on upgrade day; denials must be re-applied by hand.
+- **Marketplace Elastic IP action renamed "Unassign"** — it never deleted anything.
+- **Login sessions move to a `session:` Redis namespace** — everyone is signed out once at first start.
+
+#### Fixed
+
+- **ConfGuard stops reporting drift nobody caused** — orchestrator-churned commands excluded, wrapping-independent checksums; mandatory one-off backfill; RouterOS 7.0–7.7 supported via flash fallback; golden exports no longer abandoned in S3.
+- **The nightly database backup produces a dump that restores** — CRLF corruption, masked failures, wrong container name, dead cron fragments; existing installations must run `scripts/fix-nightly-backup.sh`.
+- **One password rule, everywhere** — single server-enforced policy (10–72 chars, upper+lower+digit), `400 WEAK_PASSWORD`; a too-long password can no longer brick the account.
+- **An expired session returns you to the login page** — no more blank panel.
+- **Dark/light theme readability pass** and the device-map popup opens the device detail page (12759).
+- **Elastic IP refusals are readable and the pool is IPv4-only** — translated 409/400 instead of raw 500s.
+- **A brand-new installation no longer deadlocks at first start** — postgres crash-looped on a migration writing into n8n's not-yet-built schema while n8n waited for a stable postgres; every region built so far hit it silently.
+- **Fresh installs no longer crash-loop on the automator API key** — `115` resolves the administrator by username instead of a hardcoded id; the n8n workflow import is retried on every boot and activates what its JSON says.
+- **New tenants get the installation's own domain** — `tenants.domain` defaults to `TRAEFIK_DOMAIN` instead of the hardcoded EU value; existing rows untouched.
+
+---
+
+### [2-88-3] - 2026-08-31
+
+#### Fixed
+
+- **The login page follows the browser language** — On first contact the panel picks the interface language from `navigator.languages`, matched against the languages it ships (English, Italian, Spanish, Indonesian), falling back to English. The compiled-in default moves from `it` to `en` (`VUE_APP_I18N_LOCALE` still only seeds the pre-store default). The Indonesian translation had been shipping since 2.85.0; the login page simply never used it.
+- **Visitors who never chose a language are healed too** — Earlier releases persisted the Italian default to localStorage on first load, so every past visitor carries a stored `it` they never chose. A stored locale is now honoured only when set by an explicit user action (`localeSource: "user"`); anything else is re-detected from the browser at every visit.
+
+#### Added
+
+- **Language selector on the login page** — A switcher in the top-right corner of the pre-login layout (login, forgot-password, SSO pages), with the same languages as the one inside the panel. A language picked here is remembered on that browser and survives the login.
+
+### [2-88-2] - 2026-08-19
+
+#### Fixed
+
+- **SD-WAN tunnels stopped establishing on CPEs running RouterOS 7.24** — RouterOS 7.24 reworked WireGuard: with `allowed-address=0.0.0.0/0` alone the peer no longer picks up traffic destined to the concentrator point-to-point address, so the CPE answered `host unreachable` from its own tunnel address and never started the handshake (`rx=0 tx=0`, empty `current-endpoint-address`). The SD-WAN service was entirely down on every CPE already on 7.24, and every CPE on an earlier release broke the moment it was upgraded. The deploy scripts now prepend the explicit `/32` of the concentrator point-to-point address to `0.0.0.0/0`, and the tunnels come up in about four seconds. `0.0.0.0/0` is kept: with the `/32` alone the tunnels establish but data traffic stays blocked. Backward compatible, verified on 7.21 and 7.22.
+- **A device repaired by hand stayed repaired only until the next deploy** — every deploy rewrote the peers with the faulty value and put the tunnels back down. It no longer does. A CPE picks the fix up at its next SD-WAN deploy: this release removes the cause, it does not on its own repair a device that is already down.
+- **The failure was silent** — no alarm told it apart from a line fault, so the customer noticed before we did.
+
+### [2-88-1] - 2026-08-16
+
+#### Fixed
+
+- **Password reset from the email link was failing for everyone** — Following the "forgot password" link and confirming a new password answered `Invalid or expired token` and left the old password in place, on every instance. The token was never the cause: the reset rewrote the whole user profile to change one field, the theme preference travelled through it empty, `users_theme_preference_check` refused the write, and the endpoint reported that failure as a bad token. The reset now updates the password alone. Regression present since 2.87.0, the release that introduced the theme preference.
+- **The reset link survives a server-side failure** — The token is consumed only after the new password has been stored, so a failed attempt can be retried with the same link. An already used link keeps being refused.
+- **A reset that worked is no longer reported as failed** — A failure to delete the used token, after the password had been stored, told the user the reset had failed while it had succeeded.
+- **A failed reset says what went wrong** — An unknown, used or expired token is a `400` carrying `error_code: INVALID_RESET_TOKEN`; a rejected password a `400` with `WEAK_PASSWORD`; anything failing server-side a `500` with the reason logged, instead of a `400` blaming the token. The reset page picks its message from that code, in all four interface languages, and the previously untranslated `forgotPassword.invalidToken` key now has text.
+- **The theme chosen by the user survives a password reset.**
+
+
 ### [2-88-0] - 2026-08-04
 
 #### Security
