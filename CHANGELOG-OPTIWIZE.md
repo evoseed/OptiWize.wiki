@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### [2-91-0] - 2026-10-14
 
 SLA uptime reports, at MikroCloud parity. The recorder, the report emails and the WAN probe start off:
-switch them on per installation (UPGRADE).
+switch them on per installation.
 
 #### Added
 
@@ -152,7 +152,7 @@ Hotfix release.
 - **Central license enforcement** — fail-closed license client with hard login block, transactional device caps; the old `optiwize-agent` is decommissioned.
 - **CVE central mirror + Stats V3** — signed central `cve:mikrotik` feed instead of local scraping; hourly per-customer feature snapshot to the central ingest.
 - **Signed-feed freshness & anti-rollback** — expired or rolled-back feed manifests refused, fail-static.
-- **Billing counters and licence quotas for the two new services (12955)**.
+- **Billing counters and licence quotas for the two new services**.
 - **Theme switch in the top bar** and an installation backup toolkit (`scripts/backup-scripts/`).
 
 #### Changed
@@ -164,10 +164,10 @@ Hotfix release.
 #### Fixed
 
 - **ConfGuard stops reporting drift nobody caused** — orchestrator-churned commands excluded, wrapping-independent checksums; mandatory one-off backfill; RouterOS 7.0–7.7 supported via flash fallback; golden exports no longer abandoned in S3.
-- **The nightly database backup produces a dump that restores** — CRLF corruption, masked failures, wrong container name, dead cron fragments; existing installations must run `scripts/fix-nightly-backup.sh`.
+- **The nightly database backup produces a dump that restores** — CRLF corruption, masked failures, wrong container name, dead cron fragments.
 - **One password rule, everywhere** — single server-enforced policy (10–72 chars, upper+lower+digit), `400 WEAK_PASSWORD`; a too-long password can no longer brick the account.
 - **An expired session returns you to the login page** — no more blank panel.
-- **Dark/light theme readability pass** and the device-map popup opens the device detail page (12759).
+- **Dark/light theme readability pass** and the device-map popup opens the device detail page.
 - **Elastic IP refusals are readable and the pool is IPv4-only** — translated 409/400 instead of raw 500s.
 - **A brand-new installation no longer deadlocks at first start** — postgres crash-looped on a migration writing into n8n's not-yet-built schema while n8n waited for a stable postgres; every region built so far hit it silently.
 - **Fresh installs no longer crash-loop on the automator API key** — `115` resolves the administrator by username instead of a hardcoded id; the n8n workflow import is retried on every boot and activates what its JSON says.
