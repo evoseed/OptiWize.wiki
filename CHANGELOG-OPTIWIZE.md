@@ -2,25 +2,252 @@
 
 All notable changes to this module will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),  
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Types of changes
 
-`Added` for new features.  
-`Changed` for changes in existing functionality.  
-`Deprecated` for soon-to-be removed features.  
-`Removed` for now removed features.  
-`Fixed` for any bug fixes.  
+`Added` for new features.
+`Changed` for changes in existing functionality.
+`Deprecated` for soon-to-be removed features.
+`Removed` for now removed features.
+`Fixed` for any bug fixes.
 `Security` in case of vulnerabilities.
 
 ---
-## Version
 
-### [2-91-0] - 2026-10-14
+### [2.92.0] - 2026-12-01
 
-SLA uptime reports, at MikroCloud parity. The recorder, the report emails and the WAN probe start off:
-switch them on per installation.
+#### Added
+
+- **Restore from backup** — Restore an archived backup onto a device from the panel, as a configuration restore or a binary clone, with compatibility checks and confirmation.
+- **Restore during onboarding** — The provisioner wizard can onboard a neighbour from another device's backup instead of a template, and reports whether the import worked.
+- **Backup fleet health** — The Backups page shows every device's backup state and attempt history, flags unhealthy ones and, for super-admins, covers all customers at once.
+- **Stale backup alerts** — Devices with no recent successful backup, or none at all, raise a notification in the bell.
+- **GFS retention** — Backup retention keeps the latest, weekly, monthly and yearly copies, set for the platform and per customer, with a preview before saving.
+- **NO MAC download** — Backups of .rsc exports offer a download without the router's hardware MAC addresses, ready to import on another device.
+- **Model and version matrix** — A dashboard card crosses device model with RouterOS version, colours each cell by its worst CVE and opens the matching device list.
+- **Not provisioned card** — The dashboard counts not provisioned devices next to online and offline ones.
+- **Session limits** — Per customer, admins set a maximum session length and an inactivity timeout; an installation can also end sessions when the browser closes.
+- **Favourite templates** — Star templates once and every user of the customer sees the stars, with a favourites filter in the list and pickers.
+- **Onboarding date sort** — The device list gains a sortable Onboarding column; devices without a recorded date show a dash and sort last.
+- **Admin password set** — Admins can set another user's password from the edit user page.
+- **User lookup API** — API keys can look up a user by e-mail and create users, for automatic subscription activation.
+- **keepDeviceReachable update** — A community template updates the reachability script of RouterOS 7 devices onboarded before 2.92, ending the deprecation warning they log at boot.
+
+#### Security
+
+- **Session revalidation** — Every request checks that the account still exists and keeps its role, so a deleted or demoted user loses access at once.
+- **User edit hardening** — Tenant admins can no longer promote themselves or edit users of another tenant.
+- **API key limits** — API keys can manage backup retention and set passwords, but can never touch a super-admin's login.
+- **CVE report export** — The PDF export of the CVE report escapes device and CVE text, closing a stored script injection.
+- **SD-WAN force flag** — The force deploy value can no longer inject commands into the router's SD-WAN script.
+- **Zabbix upload filter** — The /monitoring and /zabbix paths refuse multipart and large uploads, and the separate Zabbix hostname is gone.
+
+#### Changed
+
+- **Backup quarantine** — Files outside the retention policy are quarantined and deleted after a grace period, no longer at once.
+- **Backup list loading** — The per-customer backup list reads the attempt history instead of querying storage for every device.
+- **Role denial status** — A user without the required role gets a 403 "not authorized" answer instead of being treated as a logged out session.
+- **Template listing API** — GET /admin/templates takes an optional customer_id, and each row says whether the template is a favourite.
+- **SD-WAN WireGuard gate** — RouterOS 7 deploys wait for the concentrator's WireGuard peers; a stalled sync blocks peer changes and raises an alarm.
+
+#### Fixed
+
+- **Permission group change** — Assigning a permission group to a user who already has one updates it instead of failing; it applies at the next login.
+- **Shield check** — The SD-WAN wizards explain when Shield cannot be activated instead of logging the user out, and check the right SD-WAN type.
+- **SD-WAN blocked deploys** — The panel says why a deploy is refused, and Force Redeploy now actually forces it.
+- **Dashboard device counts** — Online and offline cards match the device list their links open.
+- **Device selection** — "Select all filtered" selects exactly the filtered devices, and devices ticked by hand no longer lose their selection within a minute.
+- **Device list paging** — Paging no longer shows a device twice or skips one when sorting by a column with repeated values.
+- **User management** — Forgot password finds the account by username or contact e-mail, editing one field keeps the others, and a taken username is explained.
+- **Permissions and marketplace** — The permissions page names every DNS filter, IP threat filter and licence action, and the marketplace hides cards the user cannot open.
+- **Edit pages on reload** — Customer and user edit pages keep their data after a reload or a pasted link.
+- **Missing backup download** — Downloading a backup that no longer exists answers "not found" instead of a server error.
+- **RouterOS 7.24 keyword** — Onboarding no longer prints a deprecation warning on RouterOS 7.24, and the service allow-list keeps working once the old keyword goes.
+- **RouterOS 7.25 onboarding** — Onboarding a device or a provisioner on RouterOS 7.25 no longer stops while an SSH or API session is open on it.
+- **Audit log batches** — One invalid audit entry no longer discards the whole batch, and binary bodies are stored as a placeholder.
+- **Audit log disk use** — The audit log takes much less disk space, and space freed by the archive is reused.
+- **OpenVPN repairs** — The VPN address repair and the closing of a router's old session after a WAN change now work on Kubernetes and busy servers.
+- **WAN failover timeout** — Applying the failover with silent PPPoE probes completes with those lines down, instead of running out of time and rebooting the router.
+- **DNS filter on-premise** — The DNS filter listens on the installation's management VPN address, and the local resolver no longer restart-loops after a crash.
+
+---
+
+### [2.91.10] - 2026-11-24
+
+Hotfix release.
+
+#### Added
+
+- **WAN failover in Usage** — Licenses and Statistics show WAN failover quantity and use, and the licence form sets it.
+
+#### Changed
+
+- **WAN failover quota** — Activating WAN failover on one device more than the licence allows is refused, as for DNS filter and IP threat filter.
+
+#### Fixed
+
+- **Licence save** — Saving a licence keeps the quotas the form does not show and reports a failed save; the usage CSV survives commas in names.
+
+#### Removed
+
+- **FlashStart content filtering** — The discontinued FlashStart service is gone from Statistics, Licenses, Marketplace and Dashboard.
+
+---
+
+### [2.91.9] - 2026-11-23
+
+Hotfix release.
+
+#### Fixed
+
+- **Billing data on Supabase** — DNS filter, IP threat filter, WAN failover and the Core / Core Plus plan now reach the central billing data too.
+- **Usage report to the central** — The hourly report to the OptiWize Central Server counts WAN failover, and no longer leaves out devices that never connected.
+
+---
+
+### [2.91.8] - 2026-11-18
+
+Hotfix release.
+
+#### Added
+
+- **WAN failover reply routing** — The router answers from the WAN each connection came in on: every public address stays reachable while another line is active.
+
+#### Fixed
+
+- **WAN failover preflight** — A customer's own reply routing no longer blocks the activation: only an output rule that can divert the failover probe does.
+- **WAN failover on PPPoE** — Lines are re-dialed one at a time, so applying, re-applying or removing the failover never leaves the router without internet.
+- **Management after a WAN change** — A router that reconnects to another OpenVPN instance is reachable at once, instead of losing management for minutes.
+
+---
+
+### [2.91.7] - 2026-11-16
+
+Hotfix release.
+
+#### Fixed
+
+- **Stuck ConfGuard checks** — A router that stops answering no longer blocks ConfGuard: the job fails within its deadline, and devices left checking resume on their own.
+- **Backups** — A silent router no longer holds a backup slot for ever, and a backup still running is never started a second time.
+- **Provisioning jobs** — A script on a router slow to answer is no longer marked failed while it is still running, and its result is recorded.
+
+---
+
+### [2.91.6] - 2026-11-11
+
+Hotfix release.
+
+#### Fixed
+
+- **Password reset link** — A reset link lasts one hour on every installation: west of UTC it was already expired, east of UTC it lasted longer.
+
+---
+
+### [2.91.5] - 2026-11-10
+
+Hotfix release.
+
+#### Fixed
+
+- **Forced device delete** — FORCE removes a device whose router does not answer at once, instead of failing with a generic error and leaving the device listed.
+
+#### Changed
+
+- **Router check before delete** — The panel checks the router first: an unreachable one, or a device waiting for onboarding, leaves the dashboard only, as the confirmation says.
+- **Delete messages** — The panel says when the router was not touched, explains a device busy with another change, and a device deleted or moved meanwhile.
+- **One selected device** — Deleting a selection of one device works as the row's Delete; the bulk confirmation says the routers are not touched.
+
+---
+
+### [2.91.4] - 2026-11-10
+
+Hotfix release.
+
+#### Fixed
+
+- **Custom SSH port** — The mass import reachability check uses each row's SSH port instead of always trying port 22.
+- **Daily recheck** — CSV lines rejected at upload stay in error instead of being requeued and onboarded without backup and monitoring.
+- **Device-mode home** — A router in device-mode home goes to error with a note asking to switch to advanced, instead of going on to onboarding.
+- **SSH drop during onboarding** — A router that stops answering over SSH during onboarding fails on its own, instead of failing every onboarding running at that moment.
+- **Onboarding error note** — The note of a failed onboarding shows only the fields it has, without empty VPN labels.
+- **Onboarding download** — A router that cannot download the onboarding script stops with the reason, instead of "Cannot open import file" or a false home mode warning.
+- **Mass import notes** — Onboarding errors are written in English, and VPN counts appear only when the VPN was checked.
+
+---
+
+### [2.91.3] - 2026-10-29
+
+Hotfix release.
+
+#### Security
+
+- **User management** — Tenant admins can no longer edit other tenants' users; changing a user's role or customer, or removing them from user management, logs them out.
+- **Policy groups** — Tenant admins can no longer edit or delete system groups, other tenants' groups or their own assignment; changing a user's group logs them out.
+- **Password reset** — The reset link uses only the platform domain or the user's own tenant domain, and a reset closes every open session.
+
+#### Added
+
+- **Mass import notes** — The mass import CSV accepts an optional `note` column, copied into the notes of each device it onboards.
+- **Services at onboarding** — Two optional CSV columns, `backup` and `monitoring`, turn those services on for each device the mass import creates.
+- **SD-WAN filter** — The advanced device filter selects devices with or without an active SD-WAN.
+- **Template description** — Job creation and quick launch show the description of the selected template.
+- **DNS filter exemptions** — Per device, exempt hosts skip the DNS content filter and DNS traffic to the customer's own resolvers is no longer redirected.
+
+#### Changed
+
+- **Admin role changes** — A tenant admin can promote and demote users of their own tenant, never their own role or a super-admin.
+
+#### Fixed
+
+- **Device delete** — A device whose router still runs the DNS content filter cannot be deleted, nor can its customer or tenant, until the filter is removed.
+- **Unresponsive routers** — Monitoring activation, SLA runs and job pushes give up on a router that stops answering instead of hanging until a restart.
+- **Mass import onboarding** — Router names are read whole, a failed onboarding removes only the device it created, and the SSH check survives dropped connections.
+- **Bulk selection filters** — "Select all filtered" for jobs and bulk actions keeps every filter of the device list, tenant included.
+- **Tenant updates** — `PUT /tenants/{id}` changes only the fields it receives: absent or empty fields keep their value.
+- **Device list labels** — The notes filter is translated, and a language change also updates the device table's search fields.
+- **Policy group change** — Changing the policy group of an existing user saves without the "already assigned" error.
+- **Permission refusals** — A refused permission change shows its message and no longer closes the session.
+- **User policy page** — Saving a user's group from the User policy page works again, and clicking a group's name in the user form keeps it selected.
+- **Session refresh** — A database hiccup during a session refresh no longer logs the user out, and permission changes apply within 15 minutes.
+
+---
+
+### [2.91.2] - 2026-10-27
+
+Hotfix release.
+
+#### Changed
+
+- **API keys** — Users, policies, permissions, CVE lists, announcements and changelog administration accept an API key; a key alone can never create or open a super-admin login.
+
+---
+
+### [2.91.1] - 2026-10-23
+
+Hotfix release.
+
+#### Changed
+
+- **WAN Failover dynamic routing** — Routers with OSPF, BGP, customer routing tables or recursive defaults can activate WAN Failover; a super-admin confirms what interacts with it.
+- **SD-WAN legacy wizards** — The broken edit wizards for contracts without a device are gone; the panel says such a contract cannot be edited.
+
+#### Fixed
+
+- **SD-WAN saves** — Saving an SD-WAN or Lite configuration no longer recreates its tunnels, keeps the deploy settings and redeploys the router only when needed.
+- **Concentrator sync** — A concentrator that stops taking changes is noticed, and the router deploy waits for it instead of breaking the tunnels.
+- **SD-WAN concurrent changes** — One change per contract runs at a time; add-ip, remove-ip and close router deploys no longer half-apply or fail.
+- **SD-WAN API answers** — Create without a device, add-ip, remove-ip and device delete give one clear answer instead of crashing or a false success.
+- **Device move** — Backups, Confguard and supout files follow a device to its new customer, also when the move is refused or a job is running.
+- **WAN Failover callbacks** — Simultaneous callbacks from one router are all accepted and handled in one pass, also across an API restart.
+- **WAN Failover notifications** — Notifications go out after the router's callback is answered, so slow mail no longer logs a failure on the router.
+- **Confguard busy devices** — An action on a device busy with a job or a move says so instead of being silently skipped.
+- **IP Threat Filter activation** — A device whose activation failed on the router turns to error and is retried, instead of staying pending.
+
+---
+
+### [2.91.0] - 2026-10-14
 
 #### Added
 
@@ -40,7 +267,7 @@ switch them on per installation.
 
 ---
 
-### [2-90-2] - 2026-10-09
+### [2.90.2] - 2026-10-09
 
 Hotfix release.
 
@@ -50,7 +277,7 @@ Hotfix release.
 
 ---
 
-### [2-90-1] - 2026-10-07
+### [2.90.1] - 2026-10-07
 
 Hotfix release.
 
@@ -68,7 +295,7 @@ Hotfix release.
 
 ---
 
-### [2-90-0] - 2026-09-17
+### [2.90.0] - 2026-09-17
 
 #### Added
 
@@ -99,7 +326,7 @@ Hotfix release.
 
 ---
 
-### [2-89-1] - 2026-09-03
+### [2.89.1] - 2026-09-03
 
 #### Fixed
 
@@ -111,8 +338,8 @@ Hotfix release.
   blocks. Nothing is deleted; unified mode still diffs the header.
 - **"Differences Only" is back on both compare pages** — a toggle that collapses
   every stretch more than three lines away from a real difference.
-- **IP Threat Filter updates converge again** — past `ITF_MAX_DIFF_REMOVES`
-  (default 50) the server sends a full list snapshot instead of a per-address diff:
+- **IP Threat Filter updates converge again** — past a set number of removals
+  the server sends a full list snapshot instead of a per-address diff:
   hours become about 43 seconds.
 - **An interrupted update no longer leaves a device behind** — progress is recorded
   after each list, the re-entrancy guard reads the job table instead of a stale flag,
@@ -134,48 +361,48 @@ Hotfix release.
 
 ---
 
-### [2-89-0] - 2026-09-01
+### [2.89.0] - 2026-09-01
 
 #### Security
 
 - **Assigning permissions can no longer grant more than you have** — refusals with `403 PERMISSION_AMPLIFICATION`; system/global/other-tenant policy groups untouchable by non super-admins; the panel offers only grantable groups.
 - **42 marketplace-module routes now check the actual permission** — SD-WAN 2.0, Elastic IP, Content Filtering, UAnia Shield, Marketplace requests.
-- **A non super-admin can no longer edit or delete a super-admin, nor change roles ** — an admin saving a super-admin's form used to demote them silently.
+- **A non super-admin can no longer edit or delete a super-admin, nor change roles** — an admin saving a super-admin's form used to demote them silently.
 - **Admins could reach customers of other tenants** — ownership is now verified for real; system-customer writes (mutating GETs included) are super-admin only.
 - **Elastic IP release enforces ownership inside the write, and is audited**.
 - **Deleting a device removes all platform scripts from the router** — `oobPoll` no longer survives with its OOB token in clear text.
 
 #### Added
 
-- **DNS Content Filtering** — self-hosted DNS filtering: category blocklists (HaGeZi/UT1/Aegis), per-application blocking via Netify, SafeSearch, custom allow/block domains, automatic CPE provisioning, per-customer fail-closed/fail-open posture. New modules `dns-filter` (filtering resolver) and `dns-resolver` (DNSSEC-validating recursive sidecar — no third party sees customer DNS).
+- **DNS Content Filtering** — self-hosted DNS filtering: category blocklists (HaGeZi/UT1/Aegis), per-application blocking via Netify, SafeSearch, custom allow/block domains, automatic CPE provisioning, per-customer fail-closed/fail-open posture.
 - **IP Threat Filter** — threat-IP blocklists with policy groups, custom per-customer lists, self-healing pull-based delivery and a server-side provisioning watchdog.
-- **Central license enforcement** — fail-closed license client with hard login block, transactional device caps; the old `optiwize-agent` is decommissioned.
-- **CVE central mirror + Stats V3** — signed central `cve:mikrotik` feed instead of local scraping; hourly per-customer feature snapshot to the central ingest.
+- **Central license enforcement** — fail-closed license client with hard login block, transactional device caps.
+- **CVE central mirror + Stats V3** — signed central `cve:mikrotik` feed instead of local scraping.
 - **Signed-feed freshness & anti-rollback** — expired or rolled-back feed manifests refused, fail-static.
 - **Billing counters and licence quotas for the two new services**.
-- **Theme switch in the top bar** and an installation backup toolkit (`scripts/backup-scripts/`).
+- **Theme switch in the top bar**.
 
 #### Changed
 
-- **Licence quantities: unlimited is empty, `0` denies** — the migration converts existing values so nothing changes on upgrade day; denials must be re-applied by hand.
+- **Licence quantities: unlimited is empty, `0` denies** — existing licence limits remain unchanged on upgrade.
 - **Marketplace Elastic IP action renamed "Unassign"** — it never deleted anything.
 - **Login sessions move to a `session:` Redis namespace** — everyone is signed out once at first start.
 
 #### Fixed
 
-- **ConfGuard stops reporting drift nobody caused** — orchestrator-churned commands excluded, wrapping-independent checksums; mandatory one-off backfill; RouterOS 7.0–7.7 supported via flash fallback; golden exports no longer abandoned in S3.
+- **ConfGuard stops reporting drift nobody caused** — orchestrator-churned commands excluded, wrapping-independent checksums; RouterOS 7.0–7.7 supported via flash fallback; golden exports no longer abandoned in S3.
 - **The nightly database backup produces a dump that restores** — CRLF corruption, masked failures, wrong container name, dead cron fragments.
 - **One password rule, everywhere** — single server-enforced policy (10–72 chars, upper+lower+digit), `400 WEAK_PASSWORD`; a too-long password can no longer brick the account.
 - **An expired session returns you to the login page** — no more blank panel.
 - **Dark/light theme readability pass** and the device-map popup opens the device detail page.
 - **Elastic IP refusals are readable and the pool is IPv4-only** — translated 409/400 instead of raw 500s.
-- **A brand-new installation no longer deadlocks at first start** — postgres crash-looped on a migration writing into n8n's not-yet-built schema while n8n waited for a stable postgres; every region built so far hit it silently.
-- **Fresh installs no longer crash-loop on the automator API key** — `115` resolves the administrator by username instead of a hardcoded id; the n8n workflow import is retried on every boot and activates what its JSON says.
-- **New tenants get the installation's own domain** — `tenants.domain` defaults to `TRAEFIK_DOMAIN` instead of the hardcoded EU value; existing rows untouched.
+- **A brand-new installation no longer deadlocks at first start** — the database crash-looped while a dependent service waited for it to be stable; every region built so far hit it silently.
+- **Fresh installs no longer crash-loop on the automator API key** — the automator API key now resolves the administrator by username instead of a hardcoded id, and the workflow import retries on every boot.
+- **New tenants get the installation's own domain** — a new tenant's domain defaults to the installation's own instead of the hardcoded EU value; existing rows untouched.
 
 ---
 
-### [2-88-3] - 2026-08-31
+### [2.88.3] - 2026-08-31
 
 #### Fixed
 
@@ -186,7 +413,7 @@ Hotfix release.
 
 - **Language selector on the login page** — A switcher in the top-right corner of the pre-login layout (login, forgot-password, SSO pages), with the same languages as the one inside the panel. A language picked here is remembered on that browser and survives the login.
 
-### [2-88-2] - 2026-08-19
+### [2.88.2] - 2026-08-19
 
 #### Fixed
 
@@ -194,7 +421,7 @@ Hotfix release.
 - **A device repaired by hand stayed repaired only until the next deploy** — every deploy rewrote the peers with the faulty value and put the tunnels back down. It no longer does. A CPE picks the fix up at its next SD-WAN deploy: this release removes the cause, it does not on its own repair a device that is already down.
 - **The failure was silent** — no alarm told it apart from a line fault, so the customer noticed before we did.
 
-### [2-88-1] - 2026-08-16
+### [2.88.1] - 2026-08-16
 
 #### Fixed
 
@@ -204,8 +431,9 @@ Hotfix release.
 - **A failed reset says what went wrong** — An unknown, used or expired token is a `400` carrying `error_code: INVALID_RESET_TOKEN`; a rejected password a `400` with `WEAK_PASSWORD`; anything failing server-side a `500` with the reason logged, instead of a `400` blaming the token. The reset page picks its message from that code, in all four interface languages, and the previously untranslated `forgotPassword.invalidToken` key now has text.
 - **The theme chosen by the user survives a password reset.**
 
+---
 
-### [2-88-0] - 2026-08-04
+### [2.88.0] - 2026-08-04
 
 #### Security
 
@@ -220,6 +448,7 @@ Hotfix release.
 - **Access-token lifetime is now 15 minutes** — `ACCESS_TOKEN_DURATION` is read as minutes, so the shipped `900` meant 15 hours; templates now set `15`. Refresh-token lifetime unchanged, sessions continue via silent refresh.
 - **Isolated Winbox session per browser tab** — Concurrent Winbox tabs no longer interfere; live tab sessions are bounded by the new optional `WEBWINBOX_MAX_WEB_SESSIONS`.
 - **Winbox session resolution capped at 3840x2160** — Previously clamped only from below, so it followed whatever size the client requested.
+- **Compressed database backups** — `cron_db_backup.sh` pipes `pg_dumpall` through `pigz -p 4` (fallback `gzip`), producing `*-dbbackup.sql.gz`.
 - **Release announcements expire after 2 weeks** — Inserted with `end_time = start_time + 14 days` instead of no expiry. Announcements from earlier releases, which never expired, are closed by migration `189`; announcements created from the admin UI are not touched.
 
 #### Fixed
@@ -231,7 +460,9 @@ Hotfix release.
 - **Console service startup** — `webssh` starts reliably and answers `503` when its database backend is unreachable, instead of a misleading authorization error.
 - **Light theme readability** — Login card and Device Detail shell corrected in light mode.
 
-### [2-87-0] - 2026-07-22
+---
+
+### [2.87.0] - 2026-07-22
 
 #### Added
 
@@ -260,7 +491,7 @@ Hotfix release.
 
 ---
 
-### [2-86-0] - 2026-06-17
+### [2.86.0] - 2026-06-17
 
 #### Added
 
@@ -284,7 +515,7 @@ Hotfix release.
 
 ---
 
-### [2-85-0] - 2026-06-08
+### [2.85.0] - 2026-06-08
 
 #### Added
 
@@ -309,7 +540,7 @@ Hotfix release.
 
 ---
 
-### [2-84-1] - 2026-06-03
+### [2.84.1] - 2026-06-03
 
 #### Fixed
 
@@ -323,7 +554,7 @@ Hotfix release.
 
 ---
 
-### [2-84-0] - 2026-06-01
+### [2.84.0] - 2026-06-01
 
 #### Changed
 
@@ -337,24 +568,24 @@ Hotfix release.
 
 ---
 
-### [2-83-0] - 2026-05-28
+### [2.83.0] - 2026-05-28
 
 #### Added
 
-- **CORE / CORE PLUS plan tiers** — A new commercial distinction is introduced at tenant level. **CORE** (default) includes all existing features. **CORE PLUS** unlocks the full Job System (scheduled, recurring, canary jobs) and Pipeline Templates. The plan is assigned per-tenant via the Licenses admin page. CORE tenants see an upgrade notice when accessing CORE PLUS features.
+- **CORE / CORE PLUS plan tiers** — A new commercial distinction is introduced at tenant level. **CORE** (default) includes all existing features. **CORE PLUS** unlocks the full Job System (scheduled, recurring, canary jobs) and Pipeline Templates. The plan is assigned per-tenant via the Licenses admin page.
 
 #### Fixed
 
-- **Radius (overlay disk saturation)** — Disabled the `detail` and `unix` accounting modules in FreeRADIUS; they were writing unrotated files directly on the container overlay, accumulating up to ~849 MB and ~3.2 GB respectively in production.
-- **Traefik (overlay disk saturation)** — Removed `accessLog.filePath` from `traefik.yml.template`; access logs now write to container stdout (capped by Docker's `json-file` driver at 10 MB / 3 files). In production the file had reached ~1.7 GB in 2 months.
-- **Webwinbox (Wine tmp leak)** — Added cleanup of orphaned wineserver socket directories (`/tmp/wine-XXXXXX/server-<dev>-<inode>/`) at session end; Wine was leaving one directory per session without removing it.
-- **Webwinbox (SQL injection)** — `retrieveDeviceData` now uses a parameterized query; previously `device_id` from the HTTP query string was interpolated via `fmt.Sprintf`.
-- **Webwinbox (Xvfb retry loop)** — Fixed reuse of a consumed `*exec.Cmd` in the Xvfb/x11vnc retry loop; from the second iteration `Output()` always returned `"exec: already started"`.
-- **Webwinbox (race condition)** — The Wine prefix cleanup goroutine now checks the session generation before acting; previously it could destroy the prefix of a concurrently started session on the same slot.
+- **Radius (overlay disk saturation)** — Disabled the `detail` and `unix` accounting modules in FreeRADIUS; they were writing unrotated files on the container overlay, accumulating up to ~4 GB in production.
+- **Traefik (overlay disk saturation)** — Removed `accessLog.filePath` from `traefik.yml.template`; access logs now write to container stdout capped by Docker log rotation.
+- **Webwinbox (Wine tmp leak)** — Added cleanup of orphaned wineserver socket directories at session end.
+- **Webwinbox (SQL injection)** — `retrieveDeviceData` now uses a parameterized query for `device_id`.
+- **Webwinbox (Xvfb retry loop)** — Fixed reuse of a consumed `*exec.Cmd` in the retry loop.
+- **Webwinbox (race condition)** — Wine prefix cleanup goroutine now checks session generation before acting.
 
 ---
 
-### [2-82-0] - 2026-05-21
+### [2.82.0] - 2026-05-21
 
 #### Added
 
@@ -374,7 +605,7 @@ Hotfix release.
 
 ---
 
-### [2-81-0] - 2026-05-08
+### [2.81.0] - 2026-05-08
 
 #### Added
 
@@ -400,7 +631,7 @@ Hotfix release.
 
 ---
 
-### [2-80-0] - 2026-04-28
+### [2.80.0] - 2026-04-28
 
 #### Added
 
@@ -425,7 +656,7 @@ Hotfix release.
 
 ---
 
-### [2-79-0] - 2026-04-22
+### [2.79.0] - 2026-04-22
 
 #### Changed
 
@@ -441,9 +672,10 @@ Hotfix release.
 - **Login and user management — case-insensitive usernames and emails** — Users can now log in regardless of how they capitalize their username or email address. Usernames and email addresses are stored and compared in a case-insensitive manner across all operations (login, registration, profile update, password reset), preventing duplicate accounts caused by inconsistent casing.
 - **Job Worker — reliable error reporting in safe execution** — Addressed an issue where job execution could fail silently due to errors in user-provided templates. The worker now reliably captures and reports template errors (from ROS 7.13+), ensuring that deployment failures are properly logged and visible in the UI.
 
+
 ---
 
-### [2-78-0] - 2026-04-17
+### [2.78.0] - 2026-04-17
 
 #### Added
 
@@ -467,9 +699,8 @@ Hotfix release.
 - **Device list — online/offline filter not working** — The "Online" filter was incorrectly returning zero results even when devices were actively communicating. This was caused by a timezone mismatch in the underlying query. Fixed.
 - **Device list — model filter not working** — The model filter required an exact match (including correct casing), making it nearly impossible to use in practice. It now works as a partial, case-insensitive search, consistent with the other filter fields.
 
----
 
-### [2-77-0] - 2026-04-15
+### [2.77.0] - 2026-04-15
 
 #### Added
 
@@ -483,9 +714,8 @@ Hotfix release.
 - **Elastic IP Audit**: fixed SQL bug in `GetFullAuditHistory` where `region_name` column did not exist in the base table (only in the VIEW); fixed to use `COALESCE(r.name, '')` via JOIN (pgsql_elastic_ip_audit.go)
 - **Webpanel layout fixes**: added `tag="div"` to `ValidationObserver` instances to prevent form collapse; added missing `md-size-100` classes; removed redundant wrapper div in `ListPolicies.vue`; fixed orphaned CSS in `Stats.vue` and `Licenses.vue` that caused layout corruption.
 
----
 
-### [2-76-0] - 2026-04-13
+### [2.76.0] - 2026-04-13
 
 #### Added
 
@@ -513,9 +743,8 @@ Hotfix release.
 - C.Guard and Delete buttons did not work with virtual bulk selection (selectionMode)
 - Quick Launch showed "no devices selected" when using Select All in admin mode
 
----
 
-### [2-75-0] - 2026-04-10
+### [2.75.0] - 2026-04-10
 
 #### Added
 
@@ -537,7 +766,6 @@ Hotfix release.
 - Redesigned all cards and chart containers (custom components, no template headers)
 - Replaced `<a href>` links with `<router-link>`
 
----
 
 ### [2.74.1] - 2026-04-09
 
@@ -551,7 +779,6 @@ Hotfix release.
 
 - **Provisioner IP Insert**: cast text literals to `inet` type in provisioner IP bulk insert query — fixes 400 error on provisioner creation
 
----
 
 ### [2.74.0] - 2026-04-08
 
@@ -570,7 +797,6 @@ Hotfix release.
 - **Disconnect Overlay**: shows "Disconnected for inactivity" when session is terminated, prevents noVNC reconnect attempts
 - **Signal Handler**: graceful SIGTERM/SIGINT shutdown
 
----
 
 ### [2.73.1] - 2026-04-01
 
@@ -599,7 +825,6 @@ Hotfix release.
 - **Announcement Migration**: made 142 idempotent with IF EXISTS/UPDATE pattern
 - **Device Credentials**: replaced `math/rand` with `crypto/rand` for device username/password generation
 
----
 
 ### [2.73.0] - 2026-03-27
 
@@ -690,7 +915,6 @@ Hotfix release.
 - Old provisioning permissions: `provision:batch_history_view`, `provision:batch_detail_view`, `provision:batch_cancel`, `provision:pipeline_manage`
 - Old frontend pages: ProvisionHistory, ProvisionProgress, PipelineCreate, PipelineHistory, PipelineProgress
 
----
 
 ### [2.72.0] - 2026-03-12
 
@@ -786,6 +1010,7 @@ Hotfix release.
 #### Changed
 - updated automator module
 
+
 ### [2.64.0] - 2025-12-04
 
 #### Fixed
@@ -819,11 +1044,6 @@ Hotfix release.
 - audit functionality to elastic IP management
 - a new button to view and copy the backup .rsc file
 
-### [2.61.0] - 2025-10-15
-
-#### Added
-- audit functionality to elastic IP management
-- a new button to view and copy the backup .rsc file
 
 ### [2.61.0] - 2025-10-15
 
@@ -1008,6 +1228,7 @@ Hotfix release.
 #### Changed
 
 - daily_stats: modify the query to manage the sdwan promo range for cloud and on-premise platforms
+
 
 ### [2.44.0] - 2025-04-22
 
@@ -2052,4 +2273,4 @@ Hotfix release.
 
 #### Added
 
-- first setup of the git projec
+- first setup of the git project
